@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StationeryPro — Shop Management System</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Maheshi Printers">
+    <meta name="theme-color" content="#0f172a">
+    <title>Maheshi Printers — Shop Management System</title>
+    <!-- Brand Icon (MP + CMYK SVG Data URI for Browser & iOS Home Screen) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b0d10'/%3E%3Cdefs%3E%3ClinearGradient id='metal' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc'/%3E%3Cstop offset='50%25' stop-color='%2394a3b8'/%3E%3Cstop offset='100%25' stop-color='%23e2e8f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M92 388V124h56l68 122 68-122h56v264h-48V216l-62 108h-28l-62-108v172H92z' fill='url(%23metal)'/%3E%3Cpath d='M328 388V124h92c46 0 76 28 76 72 0 45-30 74-76 74h-44v118h-48zm48-156h40c21 0 34-12 34-34 0-21-13-33-34-33h-40v67z' fill='url(%23metal)'/%3E%3Cpath d='M376 196h24l-14 36h-24z' fill='%2306b6d4'/%3E%3Cpath d='M403 196h24l-14 36h-24z' fill='%23ec4899'/%3E%3Cpath d='M430 196h24l-14 36h-24z' fill='%23eab308'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b0d10'/%3E%3Cdefs%3E%3ClinearGradient id='metal' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc'/%3E%3Cstop offset='50%25' stop-color='%2394a3b8'/%3E%3Cstop offset='100%25' stop-color='%23e2e8f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M92 388V124h56l68 122 68-122h56v264h-48V216l-62 108h-28l-62-108v172H92z' fill='url(%23metal)'/%3E%3Cpath d='M328 388V124h92c46 0 76 28 76 72 0 45-30 74-76 74h-44v118h-48zm48-156h40c21 0 34-12 34-34 0-21-13-33-34-33h-40v67z' fill='url(%23metal)'/%3E%3Cpath d='M376 196h24l-14 36h-24z' fill='%2306b6d4'/%3E%3Cpath d='M403 196h24l-14 36h-24z' fill='%23ec4899'/%3E%3Cpath d='M430 196h24l-14 36h-24z' fill='%23eab308'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Inter Font -->
@@ -107,12 +113,12 @@
         <!-- Sidebar (Desktop) -->
         <aside class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 min-h-screen sticky top-0 h-screen">
             <div class="p-6 flex items-center gap-3 border-b border-slate-100">
-                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
-                    <i class="fa-solid fa-pen-ruler text-lg"></i>
+                <div class="w-10 h-10 rounded-xl bg-slate-950 text-white flex items-center justify-center shadow-md shadow-slate-200 font-bold tracking-tight text-sm border border-slate-800">
+                    MP
                 </div>
                 <div>
-                    <h1 class="font-bold text-slate-900 leading-tight">StationeryPro</h1>
-                    <p class="text-xs text-slate-500">Shop & Print Manager</p>
+                    <h1 class="font-bold text-slate-900 leading-tight">Maheshi Printers</h1>
+                    <p class="text-xs text-slate-500">Excellence in Every Print</p>
                 </div>
             </div>
             
@@ -148,10 +154,10 @@
         <!-- Mobile Top Header -->
         <header class="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
             <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
-                    <i class="fa-solid fa-pen-ruler text-sm"></i>
+                <div class="w-8 h-8 rounded-lg bg-slate-950 text-white flex items-center justify-center font-bold text-xs">
+                    MP
                 </div>
-                <span class="font-bold text-slate-900 text-base">StationeryPro</span>
+                <span class="font-bold text-slate-900 text-base">Maheshi Printers</span>
             </div>
             <div class="flex items-center gap-2">
                 <button onclick="openItemModal()" class="px-3 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg shadow-sm">
@@ -967,7 +973,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `StationeryPro_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `MaheshiPrinters_Backup_${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('Full backup (.json) downloaded!');
@@ -1013,7 +1019,7 @@
             const ws = XLSX.utils.json_to_sheet(exportData);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Inventory');
-            XLSX.writeFile(wb, `Stationery_Inventory_${new Date().toISOString().slice(0,10)}.xlsx`);
+            XLSX.writeFile(wb, `MaheshiPrinters_Inventory_${new Date().toISOString().slice(0,10)}.xlsx`);
             showToast('Inventory exported to Excel!');
         }
 
@@ -1025,7 +1031,7 @@
             const ws = XLSX.utils.json_to_sheet(exportData);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Sales_Report');
-            XLSX.writeFile(wb, `Stationery_Sales_Report_${new Date().toISOString().slice(0,10)}.xlsx`);
+            XLSX.writeFile(wb, `MaheshiPrinters_Sales_Report_${new Date().toISOString().slice(0,10)}.xlsx`);
             showToast('Sales report exported to Excel!');
         }
 
