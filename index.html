@@ -931,12 +931,12 @@
 
                     let addedCount = 0, updatedCount = 0;
                     rows.forEach(row => {
-                        const name = getField(row, ['Name', 'Item Name', 'Item', 'Product', 'Product Name', 'Description', 'Title']).toString().trim();
+                        const name = getField(row, ['Item Description', 'Name', 'Item Name', 'Item', 'Product', 'Product Name', 'Description', 'Title']).toString().trim();
                         if (!name) return;
                         const category = getField(row, ['Category', 'Group', 'Type', 'Dept']).toString().trim() || 'Other';
-                        const stock = parseNum(getField(row, ['Stock', 'Stock Qty', 'Qty', 'Quantity', 'Balance', 'Count']), 0);
-                        const cost = parseNum(getField(row, ['Cost', 'Unit Cost', 'Cost Price', 'Buying Price', 'Purchase Price']), 0);
-                        const price = parseNum(getField(row, ['Price', 'Sell Price', 'Selling Price', 'Rate', 'MRP', 'Unit Price']), 0);
+                        const stock = parseNum(getField(row, ['Opening Stock', 'Stock', 'Stock Qty', 'Qty', 'Quantity', 'Balance', 'Count']), 0);
+                        const cost = parseNum(getField(row, ['Cost Price', 'Cost', 'Unit Cost', 'Buying Price', 'Purchase Price']), 0);
+                        const price = parseNum(getField(row, ['Selling Price', 'Price', 'Sell Price', 'Rate', 'MRP', 'Unit Price']), 0);
                         const lowStock = parseNum(getField(row, ['Low Stock', 'Reorder Level', 'Alert', 'Min Stock']), 10) || 10;
 
                         const existing = items.find(i => i.name.toLowerCase() === name.toLowerCase());
