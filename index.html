@@ -1050,7 +1050,17 @@
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "AIzaSyAa2JWjmHNGLM5gnDa71yLT3LDqLSJ7Mo8",
+                authDomain: "maheshi-printers.firebaseapp.com",
+                projectId: "maheshi-printers",
+                storageBucket: "maheshi-printers.firebasestorage.app",
+                messagingSenderId: "426112114053",
+                appId: "1:426112114053:web:abfaea508837c465fe78ec",
+                measurementId: "G-2LKEHKHLEY"
+            };
 
         const statusEl = document.getElementById('syncStatus');
         const mobileStatusEl = document.getElementById('mobileSyncStatus');
