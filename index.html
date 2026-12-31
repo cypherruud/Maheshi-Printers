@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maheshi Printers — Business Manager (v3)</title>
+    <title>Maheshi Printers — Business Manager (v4)</title>
 
     <!-- MP + CMYK Favicon & Apple Touch Icon (SVG Data URI) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0f19'/%3E%3Ctext x='64' y='74' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='56' fill='%23f8fafc'%3EMP%3C/text%3E%3Crect x='24' y='92' width='20' height='8' rx='3' fill='%2306b6d4'/%3E%3Crect x='48' y='92' width='20' height='8' rx='3' fill='%23ec4899'/%3E%3Crect x='72' y='92' width='20' height='8' rx='3' fill='%23eab308'/%3E%3Crect x='96' y='92' width='8' height='8' rx='3' fill='%23f8fafc'/%3E%3C/svg%3E">
@@ -466,7 +466,7 @@
                 <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             <p class="text-sm text-slate-600 mb-3">
-                Data is preserved across updates in <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> (versioned keys never wipe your items).
+                Data is preserved across updates in <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> and no sample data is ever injected.
             </p>
             <div class="flex justify-end gap-2">
                 <button onclick="forceRefreshApp()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Force Reload Latest</button>
@@ -491,10 +491,15 @@
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white transition"></div>
 
     <script>
-        const APP_VERSION = 'v3';
+        const APP_VERSION = 'v4';
         const STORAGE_KEY_ITEMS = 'stationery_pro_items_v1';
         const STORAGE_KEY_TX = 'stationery_pro_tx_v1';
         const STORAGE_KEY_CATEGORIES = 'stationery_pro_categories_v1';
+        const LEGACY_KEYS = {
+            items: ['stationery_items', 'items', 'maheshi_items', 'inventory_items'],
+            tx: ['stationery_transactions', 'transactions', 'maheshi_transactions', 'tx_data'],
+            cats: ['stationery_categories', 'categories', 'maheshi_categories']
+        };
 
         const DEFAULT_CATEGORIES = [
             'Books & Paper', 'Pens & Pencils', 'Markers & Highlighters', 'Files & Folders',
@@ -504,23 +509,6 @@
         ];
 
         const nowISO = () => new Date().toISOString();
-        const daysAgoISO = (d) => new Date(Date.now() - d * 86400000).toISOString();
-
-        const defaultItems = [
-            { id: 'item-1', name: 'CR Book 80 Pages (Single Rule)', category: 'Books & Paper', qty: 45, threshold: 15, cost: 140, price: 220 },
-            { id: 'item-2', name: 'Atlas Chooty Blue Pen', category: 'Pens & Pencils', qty: 120, threshold: 30, cost: 22, price: 35 },
-            { id: 'item-3', name: 'A4 Printing Paper Ream (500 sheets)', category: 'Books & Paper', qty: 6, threshold: 10, cost: 1850, price: 2300 },
-            { id: 'item-4', name: 'HB Drawing Pencil', category: 'Pens & Pencils', qty: 80, threshold: 20, cost: 25, price: 45 },
-            { id: 'item-5', name: '12 Color Pastel Box', category: 'Art & Craft', qty: 4, threshold: 8, cost: 260, price: 390 },
-            { id: 'item-6', name: 'Heavy Duty Stapler', category: 'Office Supplies', qty: 9, threshold: 5, cost: 650, price: 950 }
-        ];
-
-        const defaultTransactions = [
-            { id: 'tx-1', date: nowISO(), type: 'sale', itemId: 'item-1', description: 'CR Book 80 Pages (Single Rule)', qty: 5, revenue: 1100, cost: 700, profit: 400 },
-            { id: 'tx-2', date: daysAgoISO(1), type: 'print', description: 'B&W Photocopy (A4)', qty: 40, revenue: 400, cost: 120, profit: 280 },
-            { id: 'tx-3', date: daysAgoISO(2), type: 'print', description: 'Color Printout (A4)', qty: 10, revenue: 600, cost: 200, profit: 400 },
-            { id: 'tx-4', date: daysAgoISO(4), type: 'sale', itemId: 'item-2', description: 'Atlas Chooty Blue Pen', qty: 15, revenue: 525, cost: 330, profit: 195 }
-        ];
 
         let items = [];
         let transactions = [];
@@ -533,14 +521,11 @@
         let pendingConfirmCallback = null;
         window.saveDataToCloud = null;
 
-        // Auto-register a lightweight inline Service Worker for Home Screen shortcut auto-updates
         async function registerAutoUpdateSW() {
             if (!('serviceWorker' in navigator)) return;
             const swCode = `
                 const CACHE_NAME = 'maheshi-printers-${APP_VERSION}';
-                self.addEventListener('install', (e) => {
-                    self.skipWaiting();
-                });
+                self.addEventListener('install', (e) => { self.skipWaiting(); });
                 self.addEventListener('activate', (e) => {
                     e.waitUntil(
                         caches.keys().then((keys) => Promise.all(
@@ -588,6 +573,65 @@
             return 'LKR ' + Number(val || 0).toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
+        function parseNum(val, fallback = 0) {
+            if (typeof val === 'number') return Number.isFinite(val) ? val : fallback;
+            if (val === null || val === undefined || val === '') return fallback;
+            const cleaned = String(val).replace(/[^0-9.-]+/g, '');
+            const n = parseFloat(cleaned);
+            return Number.isFinite(n) ? n : fallback;
+        }
+
+        function normalizeItem(raw, idx = 0) {
+            if (!raw || typeof raw !== 'object') return null;
+            const name = (raw.name ?? raw.Name ?? raw['Item Name'] ?? raw.itemName ?? raw.title ?? '').toString().trim();
+            if (!name) return null;
+            const category = (raw.category ?? raw.Category ?? raw.cat ?? 'Other').toString().trim() || 'Other';
+            const qty = Math.max(0, Math.round(parseNum(
+                raw.qty ?? raw.Qty ?? raw.quantity ?? raw.Quantity ?? raw.stock ?? raw.Stock ?? raw['Stock Qty'] ?? raw['System Qty'] ?? raw.balance ?? 0,
+                0
+            )));
+            const threshold = Math.max(0, Math.round(parseNum(
+                raw.threshold ?? raw.Threshold ?? raw.lowStock ?? raw['Low Stock'] ?? raw.alert ?? 10,
+                10
+            )));
+            const cost = Math.max(0, parseNum(
+                raw.cost ?? raw.Cost ?? raw.unitCost ?? raw['Unit Cost'] ?? raw['Unit Cost (LKR)'] ?? raw.buyPrice ?? 0,
+                0
+            ));
+            const price = Math.max(0, parseNum(
+                raw.price ?? raw.Price ?? raw.sellPrice ?? raw.sellingPrice ?? raw['Sell Price'] ?? raw['Selling Price'] ?? 0,
+                0
+            ));
+            return {
+                id: (raw.id ?? raw._id ?? `item-${Date.now()}-${idx}`).toString(),
+                name,
+                category,
+                qty,
+                threshold,
+                cost,
+                price
+            };
+        }
+
+        function normalizeTx(raw, idx = 0) {
+            if (!raw || typeof raw !== 'object') return null;
+            const qty = Math.max(0, Math.round(parseNum(raw.qty ?? raw.quantity ?? 1, 1)));
+            const revenue = Math.max(0, parseNum(raw.revenue ?? raw.total ?? raw.amount ?? 0, 0));
+            const cost = Math.max(0, parseNum(raw.cost ?? 0, 0));
+            const profit = raw.profit !== undefined ? parseNum(raw.profit, revenue - cost) : (revenue - cost);
+            return {
+                id: (raw.id ?? `tx-${Date.now()}-${idx}`).toString(),
+                date: raw.date || nowISO(),
+                type: raw.type === 'print' ? 'print' : 'sale',
+                itemId: raw.itemId || null,
+                description: (raw.description ?? raw.name ?? 'Transaction').toString(),
+                qty,
+                revenue,
+                cost,
+                profit
+            };
+        }
+
         function showToast(msg, type = 'success') {
             const toast = document.getElementById('toast');
             toast.textContent = msg;
@@ -620,17 +664,34 @@
             if (typeof cb === 'function') cb();
         });
 
+        function readStorageArray(primaryKey, legacyKeys) {
+            const candidates = [primaryKey, ...legacyKeys];
+            for (const key of candidates) {
+                const raw = localStorage.getItem(key);
+                if (!raw) continue;
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                    if (parsed && Array.isArray(parsed.items)) return parsed.items;
+                } catch (_) {}
+            }
+            return [];
+        }
+
         function loadData() {
             try {
-                const savedItems = localStorage.getItem(STORAGE_KEY_ITEMS);
-                const savedTx = localStorage.getItem(STORAGE_KEY_TX);
-                const savedCats = localStorage.getItem(STORAGE_KEY_CATEGORIES);
-                items = savedItems ? JSON.parse(savedItems) : [...defaultItems];
-                transactions = savedTx ? JSON.parse(savedTx) : [...defaultTransactions];
-                customCategories = savedCats ? JSON.parse(savedCats) : [...DEFAULT_CATEGORIES];
+                const rawItems = readStorageArray(STORAGE_KEY_ITEMS, LEGACY_KEYS.items);
+                const rawTx = readStorageArray(STORAGE_KEY_TX, LEGACY_KEYS.tx);
+                const rawCats = readStorageArray(STORAGE_KEY_CATEGORIES, LEGACY_KEYS.cats);
+
+                items = rawItems.map((r, i) => normalizeItem(r, i)).filter(Boolean);
+                transactions = rawTx.map((r, i) => normalizeTx(r, i)).filter(Boolean);
+                customCategories = rawCats.length > 0
+                    ? [...new Set([...DEFAULT_CATEGORIES, ...rawCats.map(c => String(c).trim()).filter(Boolean)])]
+                    : [...DEFAULT_CATEGORIES];
             } catch (e) {
-                items = [...defaultItems];
-                transactions = [...defaultTransactions];
+                items = [];
+                transactions = [];
                 customCategories = [...DEFAULT_CATEGORIES];
             }
         }
@@ -808,7 +869,7 @@
             document.getElementById('kpiLowStockCount').textContent = `${lowStockItems.length} low stock item${lowStockItems.length === 1 ? '' : 's'}`;
 
             document.getElementById('lowStockList').innerHTML = lowStockItems.length === 0
-                ? `<p class="text-sm text-slate-400 py-6 text-center">All items are sufficiently stocked.</p>`
+                ? `<p class="text-sm text-slate-400 py-6 text-center">${items.length === 0 ? 'No items in inventory yet.' : 'All items are sufficiently stocked.'}</p>`
                 : lowStockItems.slice(0, 6).map(i => `
                     <div class="py-2.5 flex items-center justify-between text-sm">
                         <div><p class="font-medium text-slate-900">${i.name}</p><p class="text-xs text-slate-500">${i.category}</p></div>
@@ -1118,7 +1179,7 @@
         }
 
         function downloadSampleTemplate() {
-            const ws = XLSX.utils.json_to_sheet([{ name: 'Sample Notebook', category: 'Books & Paper', qty: 20, threshold: 5, cost: 150, price: 250 }]);
+            const ws = XLSX.utils.json_to_sheet([{ name: 'Notebook', category: 'Books & Paper', qty: 20, threshold: 5, cost: 150, price: 250 }]);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Template');
             XLSX.writeFile(wb, 'Inventory_Import_Template.xlsx');
@@ -1133,24 +1194,25 @@
                     const wb = XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
                     const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
                     let added = 0;
-                    rows.forEach(r => {
-                        const name = (r.name || r.Name || r['Item Name'] || '').toString().trim();
-                        if (!name) return;
-                        const category = (r.category || r.Category || 'Other').toString().trim();
-                        if (!customCategories.some(c => c.toLowerCase() === category.toLowerCase())) customCategories.push(category);
-                        items.push({
-                            id: 'item-' + Date.now() + '-' + added, name, category,
-                            qty: parseInt(r.qty ?? r.Qty ?? 0, 10) || 0,
-                            threshold: parseInt(r.threshold ?? r.Threshold ?? 10, 10) || 10,
-                            cost: parseFloat(r.cost ?? r.Cost ?? 0) || 0,
-                            price: parseFloat(r.price ?? r.Price ?? 0) || 0
-                        });
+                    rows.forEach((r, idx) => {
+                        const normalized = normalizeItem(r, idx);
+                        if (!normalized) return;
+                        if (!customCategories.some(c => c.toLowerCase() === normalized.category.toLowerCase())) {
+                            customCategories.push(normalized.category);
+                        }
+                        const existingIdx = items.findIndex(i => i.name.toLowerCase() === normalized.name.toLowerCase());
+                        if (existingIdx >= 0) {
+                            items[existingIdx] = { ...items[existingIdx], ...normalized, id: items[existingIdx].id };
+                        } else {
+                            items.push(normalized);
+                        }
                         added++;
                     });
                     saveData();
                     renderAll();
-                    showToast(`Imported ${added} item(s)!`);
+                    showToast(`Imported/updated ${added} item(s) with quantities!`);
                 } catch (_) { showToast('Failed to import Excel file.', 'error'); }
+                e.target.value = '';
             };
             reader.readAsArrayBuffer(file);
         }
@@ -1172,13 +1234,25 @@
             reader.onload = (evt) => {
                 try {
                     const data = JSON.parse(evt.target.result);
-                    if (Array.isArray(data.items)) items = data.items;
-                    if (Array.isArray(data.transactions)) transactions = data.transactions;
-                    if (Array.isArray(data.customCategories)) customCategories = data.customCategories;
+                    const rawItems = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+                    const normalizedItems = rawItems.map((r, i) => normalizeItem(r, i)).filter(Boolean);
+                    if (normalizedItems.length > 0) items = normalizedItems;
+                    if (data && Array.isArray(data.transactions)) {
+                        transactions = data.transactions.map((r, i) => normalizeTx(r, i)).filter(Boolean);
+                    }
+                    if (data && Array.isArray(data.customCategories)) {
+                        customCategories = [...new Set([...DEFAULT_CATEGORIES, ...data.customCategories.map(c => String(c).trim()).filter(Boolean)])];
+                    }
+                    items.forEach(i => {
+                        if (!customCategories.some(c => c.toLowerCase() === i.category.toLowerCase())) {
+                            customCategories.push(i.category);
+                        }
+                    });
                     saveData();
                     renderAll();
-                    showToast('Backup restored!');
+                    showToast(`Restored ${items.length} item(s) with quantities!`);
                 } catch (_) { showToast('Invalid JSON backup.', 'error'); }
+                e.target.value = '';
             };
             reader.readAsText(file);
         }
