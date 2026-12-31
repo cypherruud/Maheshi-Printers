@@ -490,8 +490,12 @@
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white transition"></div>
 
+    <!-- Firebase SDK (Compat v10 for single-file HTML support) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
     <script>
-        const APP_VERSION = 'v4';
+        const APP_VERSION = 'v5';
         const STORAGE_KEY_ITEMS = 'stationery_pro_items_v1';
         const STORAGE_KEY_TX = 'stationery_pro_tx_v1';
         const STORAGE_KEY_CATEGORIES = 'stationery_pro_categories_v1';
@@ -1272,7 +1276,118 @@
             registerAutoUpdateSW();
             loadData();
             renderAll();
+            initFirebaseCloudSync();
         });
+
+        // ==================== FIREBASE FIRESTORE LIVE SYNC ====================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAa2JWjmHNGLM5gnDa71yLT3LDqLSJ7Mo8",
+            authDomain: "maheshi-printers.firebaseapp.com",
+            projectId: "maheshi-printers",
+            storageBucket: "maheshi-printers.firebasestorage.app",
+            messagingSenderId: "426112114053",
+            appId: "1:426112114053:web:abfaea508837c465fe78ec",
+            measurementId: "G-2LKEHKHLEY"
+        };
+
+        function updateCloudBadge(state, text) {
+            const badge = document.getElementById('cloudStatusBadge');
+            if (!badge) return;
+            if (state === 'synced') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100 transition';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${text || 'Cloud Synced'}`;
+            } else if (state === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100 hover:bg-amber-100 transition';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> ${text || 'Syncing...'}`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-100 hover:bg-rose-100 transition';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> ${text || 'Offline'}`;
+            }
+        }
+
+        function initFirebaseCloudSync() {
+            try {
+                if (typeof firebase === 'undefined') {
+                    updateCloudBadge('offline', 'Offline');
+                    return;
+                }
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                const db = firebase.firestore();
+                // Matches your Firestore path: default-app-id -> public -> data
+                const docRef = db.collection('default-app-id').doc('public').collection('data').doc('state');
+                const fallbackDocRef = db.collection('default-app-id').doc('public');
+
+                updateCloudBadge('syncing', 'Connecting...');
+
+                // Real-time listener to pull items, quantities & transactions from Firestore
+                const applyCloudSnapshot = (data) => {
+                    if (!data || typeof data !== 'object') return false;
+                    const cloudItems = Array.isArray(data.items) ? data.items.map((r, i) => normalizeItem(r, i)).filter(Boolean) : [];
+                    const cloudTx = Array.isArray(data.transactions) ? data.transactions.map((r, i) => normalizeTx(r, i)).filter(Boolean) : [];
+                    const cloudCats = Array.isArray(data.customCategories) ? data.customCategories.map(c => String(c).trim()).filter(Boolean) : [];
+
+                    let changed = false;
+                    if (cloudItems.length > 0) {
+                        items = cloudItems;
+                        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
+                        changed = true;
+                    }
+                    if (cloudTx.length > 0) {
+                        transactions = cloudTx;
+                        localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
+                        changed = true;
+                    }
+                    if (cloudCats.length > 0) {
+                        customCategories = [...new Set([...DEFAULT_CATEGORIES, ...cloudCats])];
+                        localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(customCategories));
+                        changed = true;
+                    }
+                    if (changed) {
+                        renderAll();
+                    }
+                    return changed;
+                };
+
+                // Listen to the primary Firestore document path
+                db.doc('default-app-id/public/data').onSnapshot((snap) => {
+                    if (snap.exists) {
+                        applyCloudSnapshot(snap.data());
+                        updateCloudBadge('synced', 'Cloud Synced');
+                    } else {
+                        // Also check sub-document fallback
+                        docRef.get().then((s) => {
+                            if (s.exists) applyCloudSnapshot(s.data());
+                            updateCloudBadge('synced', 'Cloud Synced');
+                        }).catch(() => updateCloudBadge('offline', 'Offline'));
+                    }
+                }, (err) => {
+                    console.warn('Firestore listen error:', err);
+                    updateCloudBadge('offline', 'Sync Error');
+                });
+
+                // Save helper invoked whenever you add/edit/sell/import
+                window.saveDataToCloud = async (currentItems, currentTx) => {
+                    try {
+                        updateCloudBadge('syncing', 'Saving...');
+                        await db.doc('default-app-id/public/data').set({
+                            items: currentItems,
+                            transactions: currentTx,
+                            customCategories: customCategories,
+                            updatedAt: new Date().toISOString()
+                        }, { merge: true });
+                        updateCloudBadge('synced', 'Cloud Synced');
+                    } catch (e) {
+                        console.warn('Firestore save error:', e);
+                        updateCloudBadge('offline', 'Save Failed');
+                    }
+                };
+            } catch (e) {
+                console.warn('Firebase init error:', e);
+                updateCloudBadge('offline', 'Offline');
+            }
+        }
     </script>
 </body>
 </html>
