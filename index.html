@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maheshi Printers — Business Manager</title>
+    <title>Maheshi Printers — Business Manager (v3)</title>
 
     <!-- MP + CMYK Favicon & Apple Touch Icon (SVG Data URI) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0f19'/%3E%3Ctext x='64' y='74' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='56' fill='%23f8fafc'%3EMP%3C/text%3E%3Crect x='24' y='92' width='20' height='8' rx='3' fill='%2306b6d4'/%3E%3Crect x='48' y='92' width='20' height='8' rx='3' fill='%23ec4899'/%3E%3Crect x='72' y='92' width='20' height='8' rx='3' fill='%23eab308'/%3E%3Crect x='96' y='92' width='8' height='8' rx='3' fill='%23f8fafc'/%3E%3C/svg%3E">
@@ -22,9 +22,6 @@
 
     <style>
         body { font-family: 'Inter', sans-serif; }
-        .tab-active { background-color: #4f46e5; color: #ffffff; }
-        .tab-inactive { color: #475569; }
-        .tab-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
         .bottom-tab-active { color: #4f46e5; font-weight: 600; }
         .bottom-tab-inactive { color: #64748b; font-weight: 500; }
         .fade-in { animation: fadeIn 0.2s ease-in-out; }
@@ -40,7 +37,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-20">
 
-    <!-- Top Header (Matches screenshot: MP logo, Maheshi Printers, + Add Stock, Synced pill) -->
+    <!-- Top Header -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-3 min-w-0">
@@ -74,7 +71,6 @@
 
         <!-- ==================== DASHBOARD TAB ==================== -->
         <section id="view-dashboard" class="space-y-6 fade-in">
-            <!-- Period Filter Bar -->
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                     <h2 class="text-sm font-bold text-slate-900">Performance Overview</h2>
@@ -88,14 +84,11 @@
                 </div>
             </div>
 
-            <!-- KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Revenue</span>
-                        <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                            <i class="fa-solid fa-coins"></i>
-                        </span>
+                        <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-coins"></i></span>
                     </div>
                     <p id="kpiRevenue" class="text-2xl font-bold text-slate-900 mt-3">LKR 0.00</p>
                     <p id="kpiRevenueSub" class="text-xs text-slate-500 mt-1">All-time sales & print</p>
@@ -104,9 +97,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Cost</span>
-                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                            <i class="fa-solid fa-receipt"></i>
-                        </span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-receipt"></i></span>
                     </div>
                     <p id="kpiCost" class="text-2xl font-bold text-slate-900 mt-3">LKR 0.00</p>
                     <p id="kpiCostSub" class="text-xs text-slate-500 mt-1">COGS & print supplies</p>
@@ -115,9 +106,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Net Profit</span>
-                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                            <i class="fa-solid fa-arrow-trend-up"></i>
-                        </span>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up"></i></span>
                     </div>
                     <p id="kpiProfit" class="text-2xl font-bold text-emerald-600 mt-3">LKR 0.00</p>
                     <p id="kpiMargin" class="text-xs text-slate-500 mt-1">0.0% margin</p>
@@ -126,16 +115,13 @@
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Stock Value</span>
-                        <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-                            <i class="fa-solid fa-warehouse"></i>
-                        </span>
+                        <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-warehouse"></i></span>
                     </div>
                     <p id="kpiStockValue" class="text-2xl font-bold text-slate-900 mt-3">LKR 0.00</p>
                     <p id="kpiLowStockCount" class="text-xs text-rose-600 font-medium mt-1">0 low stock items</p>
                 </div>
             </div>
 
-            <!-- Trend Chart (Daily / Weekly / Monthly) -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
                     <div>
@@ -148,31 +134,23 @@
                         <button type="button" onclick="setTrendMode('monthly')" data-trend="monthly" class="trend-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Monthly (6m)</button>
                     </div>
                 </div>
-                <div class="h-72">
-                    <canvas id="trendChart"></canvas>
-                </div>
+                <div class="h-72"><canvas id="trendChart"></canvas></div>
             </div>
 
-            <!-- Secondary Charts Row -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <h2 class="text-base font-bold text-slate-900 mb-1">Sales vs Print/Copy Breakdown</h2>
                     <p class="text-xs text-slate-500 mb-4">Revenue and cost comparison for the selected period.</p>
-                    <div class="h-64">
-                        <canvas id="revenueChart"></canvas>
-                    </div>
+                    <div class="h-64"><canvas id="revenueChart"></canvas></div>
                 </div>
 
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <h2 class="text-base font-bold text-slate-900 mb-1">Stock by Category</h2>
                     <p class="text-xs text-slate-500 mb-4">Current unit distribution across categories.</p>
-                    <div class="h-64">
-                        <canvas id="categoryChart"></canvas>
-                    </div>
+                    <div class="h-64"><canvas id="categoryChart"></canvas></div>
                 </div>
             </div>
 
-            <!-- Low Stock Alerts & Recent Transactions -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
@@ -392,28 +370,23 @@
         </section>
     </main>
 
-    <!-- Bottom Navigation Bar (Home, Stock, Print, Sales, Excel) -->
+    <!-- Bottom Navigation Bar -->
     <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-30">
         <div class="max-w-7xl mx-auto grid grid-cols-5 h-16">
             <button type="button" onclick="switchTab('dashboard')" id="tab-dashboard" class="bottom-tab-active flex flex-col items-center justify-center gap-1 text-[11px] transition">
-                <i class="fa-solid fa-chart-pie text-lg"></i>
-                <span>Home</span>
+                <i class="fa-solid fa-chart-pie text-lg"></i><span>Home</span>
             </button>
             <button type="button" onclick="switchTab('inventory')" id="tab-inventory" class="bottom-tab-inactive flex flex-col items-center justify-center gap-1 text-[11px] transition">
-                <i class="fa-solid fa-boxes-stacked text-lg"></i>
-                <span>Stock</span>
+                <i class="fa-solid fa-boxes-stacked text-lg"></i><span>Stock</span>
             </button>
             <button type="button" onclick="switchTab('printing')" id="tab-printing" class="bottom-tab-inactive flex flex-col items-center justify-center gap-1 text-[11px] transition">
-                <i class="fa-solid fa-print text-lg"></i>
-                <span>Print</span>
+                <i class="fa-solid fa-print text-lg"></i><span>Print</span>
             </button>
             <button type="button" onclick="switchTab('sales')" id="tab-sales" class="bottom-tab-inactive flex flex-col items-center justify-center gap-1 text-[11px] transition">
-                <i class="fa-solid fa-cash-register text-lg"></i>
-                <span>Sales</span>
+                <i class="fa-solid fa-cash-register text-lg"></i><span>Sales</span>
             </button>
             <button type="button" onclick="switchTab('excel')" id="tab-excel" class="bottom-tab-inactive flex flex-col items-center justify-center gap-1 text-[11px] transition">
-                <i class="fa-solid fa-file-excel text-lg"></i>
-                <span>Excel</span>
+                <i class="fa-solid fa-file-excel text-lg"></i><span>Excel</span>
             </button>
         </div>
     </nav>
@@ -423,9 +396,7 @@
         <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 my-8 fade-in">
             <div class="flex justify-between items-center mb-4">
                 <h3 id="itemModalTitle" class="text-lg font-bold text-slate-900">Add New Item</h3>
-                <button onclick="closeItemModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
+                <button onclick="closeItemModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             <form onsubmit="saveItem(event)" class="space-y-3.5">
                 <input type="hidden" id="itemId">
@@ -474,20 +445,13 @@
                     <h3 class="text-lg font-bold text-slate-900">Manage Categories</h3>
                     <p class="text-xs text-slate-500">Rename or delete categories to avoid duplicates.</p>
                 </div>
-                <button onclick="closeCategoryModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
+                <button onclick="closeCategoryModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-
             <div class="flex gap-2 mb-4">
                 <input type="text" id="newCategoryName" placeholder="Add new category name..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <button type="button" onclick="addCustomCategory()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
-                    Add
-                </button>
+                <button type="button" onclick="addCustomCategory()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Add</button>
             </div>
-
             <div id="categoryListContainer" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
-
             <div class="flex justify-end pt-4 mt-4 border-t border-slate-100">
                 <button type="button" onclick="closeCategoryModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Done</button>
             </div>
@@ -498,21 +462,20 @@
     <div id="settingsModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 my-8 fade-in">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Cloud Sync Status</h3>
-                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
+                <h3 class="text-lg font-bold text-slate-900">Cloud Sync & Cache Status</h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <p class="text-sm text-slate-600 mb-4">
-                Your data is saved locally in your browser and can sync with your cloud database when configured.
+            <p class="text-sm text-slate-600 mb-3">
+                Data is preserved across updates in <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> (versioned keys never wipe your items).
             </p>
-            <div class="flex justify-end">
+            <div class="flex justify-end gap-2">
+                <button onclick="forceRefreshApp()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Force Reload Latest</button>
                 <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Close</button>
             </div>
         </div>
     </div>
 
-    <!-- Custom Confirm Modal -->
+    <!-- Confirm Modal -->
     <div id="confirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 fade-in">
             <h3 id="confirmTitle" class="text-lg font-bold text-slate-900">Confirm</h3>
@@ -528,6 +491,7 @@
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white transition"></div>
 
     <script>
+        const APP_VERSION = 'v3';
         const STORAGE_KEY_ITEMS = 'stationery_pro_items_v1';
         const STORAGE_KEY_TX = 'stationery_pro_tx_v1';
         const STORAGE_KEY_CATEGORIES = 'stationery_pro_categories_v1';
@@ -568,6 +532,57 @@
         let trendMode = 'daily';
         let pendingConfirmCallback = null;
         window.saveDataToCloud = null;
+
+        // Auto-register a lightweight inline Service Worker for Home Screen shortcut auto-updates
+        async function registerAutoUpdateSW() {
+            if (!('serviceWorker' in navigator)) return;
+            const swCode = `
+                const CACHE_NAME = 'maheshi-printers-${APP_VERSION}';
+                self.addEventListener('install', (e) => {
+                    self.skipWaiting();
+                });
+                self.addEventListener('activate', (e) => {
+                    e.waitUntil(
+                        caches.keys().then((keys) => Promise.all(
+                            keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+                        )).then(() => self.clients.claim())
+                    );
+                });
+                self.addEventListener('fetch', (e) => {
+                    if (e.request.mode === 'navigate') {
+                        e.respondWith(
+                            fetch(e.request).then((res) => {
+                                const copy = res.clone();
+                                caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+                                return res;
+                            }).catch(() => caches.match(e.request))
+                        );
+                    }
+                });
+            `;
+            try {
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                const reg = await navigator.serviceWorker.register(swUrl);
+                reg.addEventListener('updatefound', () => {
+                    const nw = reg.installing;
+                    if (nw) {
+                        nw.addEventListener('statechange', () => {
+                            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                                showToast('New update ready! Reloading...', 'info');
+                                setTimeout(() => window.location.reload(), 900);
+                            }
+                        });
+                    }
+                });
+            } catch (_) {}
+        }
+
+        function forceRefreshApp() {
+            const url = new URL(window.location.href);
+            url.searchParams.set('v', Date.now());
+            window.location.replace(url.toString());
+        }
 
         function formatLKR(val) {
             return 'LKR ' + Number(val || 0).toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -685,14 +700,9 @@
             if (newName === oldName) return;
 
             items.forEach(item => {
-                if ((item.category || '').trim() === oldName) {
-                    item.category = newName;
-                }
+                if ((item.category || '').trim() === oldName) item.category = newName;
             });
-
-            customCategories = customCategories.map(c => (c === oldName ? newName : c));
-            customCategories = [...new Set(customCategories)];
-
+            customCategories = [...new Set(customCategories.map(c => (c === oldName ? newName : c)))];
             saveData();
             renderAll();
             renderCategoryManager();
@@ -707,14 +717,10 @@
 
             showConfirm('Delete Category', msg, () => {
                 items.forEach(item => {
-                    if ((item.category || '').trim() === catName) {
-                        item.category = 'Other';
-                    }
+                    if ((item.category || '').trim() === catName) item.category = 'Other';
                 });
                 customCategories = customCategories.filter(c => c !== catName);
-                if (affectedCount > 0 && !customCategories.includes('Other')) {
-                    customCategories.push('Other');
-                }
+                if (affectedCount > 0 && !customCategories.includes('Other')) customCategories.push('Other');
                 saveData();
                 renderAll();
                 renderCategoryManager();
@@ -726,12 +732,6 @@
             const container = document.getElementById('categoryListContainer');
             if (!container) return;
             const allCats = getAllCategories();
-
-            if (allCats.length === 0) {
-                container.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">No categories found.</p>`;
-                return;
-            }
-
             container.innerHTML = allCats.map(cat => {
                 const count = items.filter(i => (i.category || '').trim() === cat).length;
                 const safeId = 'cat_edit_' + encodeURIComponent(cat);
@@ -740,12 +740,8 @@
                     <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
                         <input id="${safeId}" type="text" value="${cat.replace(/"/g, '&quot;')}" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <span class="text-xs text-slate-500 whitespace-nowrap px-1">${count} item${count === 1 ? '' : 's'}</span>
-                        <button type="button" onclick="renameCategory(decodeURIComponent('${encodedCat}'))" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition" title="Save Name">
-                            Save
-                        </button>
-                        <button type="button" onclick="deleteCategory(decodeURIComponent('${encodedCat}'))" class="p-2 text-slate-400 hover:text-rose-600 transition" title="Delete Category">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+                        <button type="button" onclick="renameCategory(decodeURIComponent('${encodedCat}'))" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">Save</button>
+                        <button type="button" onclick="deleteCategory(decodeURIComponent('${encodedCat}'))" class="p-2 text-slate-400 hover:text-rose-600 transition"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 `;
             }).join('');
@@ -766,7 +762,6 @@
             const startOfWeek = new Date(startOfToday);
             startOfWeek.setDate(startOfToday.getDate() - startOfToday.getDay());
             const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
             return transactions.filter(tx => {
                 const d = new Date(tx.date);
                 if (dashboardPeriod === 'today') return d >= startOfToday;
@@ -780,8 +775,7 @@
             dashboardPeriod = period;
             document.querySelectorAll('.period-btn').forEach(btn => {
                 const active = btn.dataset.period === period;
-                btn.className = 'period-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ' +
-                    (active ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900');
+                btn.className = 'period-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ' + (active ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900');
             });
             renderDashboard();
         }
@@ -790,8 +784,7 @@
             trendMode = mode;
             document.querySelectorAll('.trend-btn').forEach(btn => {
                 const active = btn.dataset.trend === mode;
-                btn.className = 'trend-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ' +
-                    (active ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900');
+                btn.className = 'trend-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ' + (active ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900');
             });
             renderTrendChart();
         }
@@ -802,7 +795,6 @@
             const cost = filteredTx.reduce((s, t) => s + Number(t.cost || 0), 0);
             const profit = revenue - cost;
             const margin = revenue > 0 ? ((profit / revenue) * 100).toFixed(1) : '0.0';
-
             const stockValue = items.reduce((s, i) => s + Number(i.qty || 0) * Number(i.cost || 0), 0);
             const lowStockItems = items.filter(i => Number(i.qty) <= Number(i.threshold));
 
@@ -815,33 +807,21 @@
             document.getElementById('kpiStockValue').textContent = formatLKR(stockValue);
             document.getElementById('kpiLowStockCount').textContent = `${lowStockItems.length} low stock item${lowStockItems.length === 1 ? '' : 's'}`;
 
-            // Low Stock List
-            const lowEl = document.getElementById('lowStockList');
-            lowEl.innerHTML = lowStockItems.length === 0
+            document.getElementById('lowStockList').innerHTML = lowStockItems.length === 0
                 ? `<p class="text-sm text-slate-400 py-6 text-center">All items are sufficiently stocked.</p>`
                 : lowStockItems.slice(0, 6).map(i => `
                     <div class="py-2.5 flex items-center justify-between text-sm">
-                        <div>
-                            <p class="font-medium text-slate-900">${i.name}</p>
-                            <p class="text-xs text-slate-500">${i.category}</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${i.qty === 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'}">
-                            ${i.qty} left
-                        </span>
+                        <div><p class="font-medium text-slate-900">${i.name}</p><p class="text-xs text-slate-500">${i.category}</p></div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${i.qty === 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'}">${i.qty} left</span>
                     </div>
                 `).join('');
 
-            // Recent Tx List
-            const recentEl = document.getElementById('recentTxList');
             const sortedTx = [...filteredTx].sort((a, b) => new Date(b.date) - new Date(a.date));
-            recentEl.innerHTML = sortedTx.length === 0
+            document.getElementById('recentTxList').innerHTML = sortedTx.length === 0
                 ? `<p class="text-sm text-slate-400 py-6 text-center">No transactions in this period.</p>`
                 : sortedTx.slice(0, 6).map(t => `
                     <div class="py-2.5 flex items-center justify-between text-sm">
-                        <div>
-                            <p class="font-medium text-slate-900">${t.description}</p>
-                            <p class="text-xs text-slate-500">${new Date(t.date).toLocaleDateString()} • ${t.type === 'print' ? 'Print/Copy' : 'Sale'}</p>
-                        </div>
+                        <div><p class="font-medium text-slate-900">${t.description}</p><p class="text-xs text-slate-500">${new Date(t.date).toLocaleDateString()} • ${t.type === 'print' ? 'Print/Copy' : 'Sale'}</p></div>
                         <span class="font-semibold text-emerald-600">+${formatLKR(t.revenue)}</span>
                     </div>
                 `).join('');
@@ -854,31 +834,25 @@
             const ctx = document.getElementById('trendChart').getContext('2d');
             const buckets = [];
             const now = new Date();
-
             if (trendMode === 'daily') {
                 for (let i = 6; i >= 0; i--) {
                     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-                    const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-                    buckets.push({ label: d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }), start: d, end: next });
+                    buckets.push({ label: d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }), start: d, end: new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) });
                 }
             } else if (trendMode === 'weekly') {
                 for (let i = 7; i >= 0; i--) {
                     const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i * 7 + 1);
-                    const start = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 7);
-                    buckets.push({ label: `W-${i + 1}`, start, end });
+                    buckets.push({ label: `W-${i + 1}`, start: new Date(end.getFullYear(), end.getMonth(), end.getDate() - 7), end });
                 }
             } else {
                 for (let i = 5; i >= 0; i--) {
                     const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
-                    const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
-                    buckets.push({ label: start.toLocaleDateString('en-US', { month: 'short' }), start, end });
+                    buckets.push({ label: start.toLocaleDateString('en-US', { month: 'short' }), start, end: new Date(now.getFullYear(), now.getMonth() - i + 1, 1) });
                 }
             }
-
             const revData = buckets.map(b => transactions.filter(t => { const d = new Date(t.date); return d >= b.start && d < b.end; }).reduce((s, t) => s + Number(t.revenue || 0), 0));
             const costData = buckets.map(b => transactions.filter(t => { const d = new Date(t.date); return d >= b.start && d < b.end; }).reduce((s, t) => s + Number(t.cost || 0), 0));
             const profitData = revData.map((r, i) => r - costData[i]);
-
             if (trendChart) trendChart.destroy();
             trendChart = new Chart(ctx, {
                 type: 'line',
@@ -886,8 +860,8 @@
                     labels: buckets.map(b => b.label),
                     datasets: [
                         { label: 'Revenue', data: revData, borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.1)', tension: 0.35, fill: true },
-                        { label: 'Cost', data: costData, borderColor: '#f59e0b', backgroundColor: 'transparent', tension: 0.35 },
-                        { label: 'Profit', data: profitData, borderColor: '#10b981', backgroundColor: 'transparent', tension: 0.35 }
+                        { label: 'Cost', data: costData, borderColor: '#f59e0b', tension: 0.35 },
+                        { label: 'Profit', data: profitData, borderColor: '#10b981', tension: 0.35 }
                     ]
                 },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } } }
@@ -897,39 +871,27 @@
         function renderBreakdownCharts(filteredTx) {
             const saleTx = filteredTx.filter(t => t.type !== 'print');
             const printTx = filteredTx.filter(t => t.type === 'print');
-            const saleRev = saleTx.reduce((s, t) => s + Number(t.revenue || 0), 0);
-            const saleCost = saleTx.reduce((s, t) => s + Number(t.cost || 0), 0);
-            const printRev = printTx.reduce((s, t) => s + Number(t.revenue || 0), 0);
-            const printCost = printTx.reduce((s, t) => s + Number(t.cost || 0), 0);
-
             if (revenueChart) revenueChart.destroy();
             revenueChart = new Chart(document.getElementById('revenueChart').getContext('2d'), {
                 type: 'bar',
                 data: {
                     labels: ['Stationery Sales', 'Print & Photocopy'],
                     datasets: [
-                        { label: 'Revenue', data: [saleRev, printRev], backgroundColor: '#4f46e5', borderRadius: 8 },
-                        { label: 'Cost', data: [saleCost, printCost], backgroundColor: '#cbd5e1', borderRadius: 8 }
+                        { label: 'Revenue', data: [saleTx.reduce((s, t) => s + Number(t.revenue || 0), 0), printTx.reduce((s, t) => s + Number(t.revenue || 0), 0)], backgroundColor: '#4f46e5', borderRadius: 8 },
+                        { label: 'Cost', data: [saleTx.reduce((s, t) => s + Number(t.cost || 0), 0), printTx.reduce((s, t) => s + Number(t.cost || 0), 0)], backgroundColor: '#cbd5e1', borderRadius: 8 }
                     ]
                 },
                 options: { responsive: true, maintainAspectRatio: false }
             });
 
             const catTotals = {};
-            items.forEach(i => {
-                const c = i.category || 'Other';
-                catTotals[c] = (catTotals[c] || 0) + Number(i.qty || 0);
-            });
-
+            items.forEach(i => { const c = i.category || 'Other'; catTotals[c] = (catTotals[c] || 0) + Number(i.qty || 0); });
             if (categoryChart) categoryChart.destroy();
             categoryChart = new Chart(document.getElementById('categoryChart').getContext('2d'), {
                 type: 'doughnut',
                 data: {
                     labels: Object.keys(catTotals),
-                    datasets: [{
-                        data: Object.values(catTotals),
-                        backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#64748b']
-                    }]
+                    datasets: [{ data: Object.values(catTotals), backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#64748b'] }]
                 },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
             });
@@ -940,7 +902,6 @@
             syncCategoryDropdowns();
             const cat = document.getElementById('inventoryCategoryFilter').value;
             const filtered = items.filter(i => i.name.toLowerCase().includes(search) && (cat === 'All' || i.category === cat));
-
             const tbody = document.getElementById('inventoryTableBody');
             tbody.innerHTML = filtered.length === 0
                 ? `<tr><td colspan="7" class="py-8 text-center text-slate-400">No items match your filter.</td></tr>`
@@ -959,8 +920,8 @@
                             <td class="py-3 px-3 text-right font-medium text-slate-900">${formatLKR(i.price)}</td>
                             <td class="py-3 px-3">${status}</td>
                             <td class="py-3 px-3 text-right whitespace-nowrap">
-                                <button onclick="openItemModal('${i.id}')" class="p-1.5 text-slate-500 hover:text-indigo-600" title="Edit"><i class="fa-solid fa-pen"></i></button>
-                                <button onclick="deleteItem('${i.id}')" class="p-1.5 text-slate-500 hover:text-rose-600" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                                <button onclick="openItemModal('${i.id}')" class="p-1.5 text-slate-500 hover:text-indigo-600"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteItem('${i.id}')" class="p-1.5 text-slate-500 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
                             </td>
                         </tr>
                     `;
@@ -1005,10 +966,7 @@
             e.preventDefault();
             const id = document.getElementById('itemId').value;
             const catName = document.getElementById('itemCategory').value.trim() || 'Other';
-            if (!customCategories.some(c => c.toLowerCase() === catName.toLowerCase())) {
-                customCategories.push(catName);
-            }
-
+            if (!customCategories.some(c => c.toLowerCase() === catName.toLowerCase())) customCategories.push(catName);
             const payload = {
                 id: id || 'item-' + Date.now(),
                 name: document.getElementById('itemName').value.trim(),
@@ -1018,14 +976,8 @@
                 cost: Math.max(0, parseFloat(document.getElementById('itemCost').value) || 0),
                 price: Math.max(0, parseFloat(document.getElementById('itemPrice').value) || 0)
             };
-
-            if (id) {
-                items = items.map(i => i.id === id ? payload : i);
-                showToast('Item updated!');
-            } else {
-                items.push(payload);
-                showToast('Item added!');
-            }
+            if (id) { items = items.map(i => i.id === id ? payload : i); showToast('Item updated!'); }
+            else { items.push(payload); showToast('Item added!'); }
             saveData();
             closeItemModal();
             renderAll();
@@ -1046,10 +998,8 @@
             select.innerHTML = items.map(i => `<option value="${i.id}">${i.name} (${i.qty} in stock)</option>`).join('');
             if (prevId && items.some(i => i.id === prevId)) select.value = prevId;
             onSaleItemChange();
-
-            const tbody = document.getElementById('txTableBody');
             const sorted = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
-            tbody.innerHTML = sorted.map(t => `
+            document.getElementById('txTableBody').innerHTML = sorted.map(t => `
                 <tr class="hover:bg-slate-50">
                     <td class="py-2.5 px-3 text-xs text-slate-500 whitespace-nowrap">${new Date(t.date).toLocaleDateString()}</td>
                     <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-medium ${t.type === 'print' ? 'bg-cyan-50 text-cyan-700' : 'bg-indigo-50 text-indigo-700'}">${t.type === 'print' ? 'Print' : 'Sale'}</span></td>
@@ -1085,23 +1035,10 @@
             const price = Math.max(0, parseFloat(document.getElementById('salePrice').value) || 0);
             if (!item) return showToast('Select an item.', 'error');
             if (item.qty < qty) return showToast(`Only ${item.qty} in stock.`, 'error');
-
             item.qty -= qty;
             const revenue = qty * price;
             const cost = qty * Number(item.cost || 0);
-
-            transactions.push({
-                id: 'tx-' + Date.now(),
-                date: nowISO(),
-                type: 'sale',
-                itemId: item.id,
-                description: item.name,
-                qty,
-                revenue,
-                cost,
-                profit: revenue - cost
-            });
-
+            transactions.push({ id: 'tx-' + Date.now(), date: nowISO(), type: 'sale', itemId: item.id, description: item.name, qty, revenue, cost, profit: revenue - cost });
             saveData();
             renderAll();
             showToast('Sale recorded!');
@@ -1118,21 +1055,15 @@
 
         function renderPrintingTab() {
             const printTx = transactions.filter(t => t.type === 'print');
-            const rev = printTx.reduce((s, t) => s + Number(t.revenue || 0), 0);
-            const jobs = printTx.reduce((s, t) => s + Number(t.qty || 0), 0);
-            const prof = printTx.reduce((s, t) => s + Number(t.profit || 0), 0);
-            document.getElementById('printRevenue').textContent = formatLKR(rev);
-            document.getElementById('printJobsCount').textContent = jobs;
-            document.getElementById('printProfit').textContent = formatLKR(prof);
+            document.getElementById('printRevenue').textContent = formatLKR(printTx.reduce((s, t) => s + Number(t.revenue || 0), 0));
+            document.getElementById('printJobsCount').textContent = printTx.reduce((s, t) => s + Number(t.qty || 0), 0);
+            document.getElementById('printProfit').textContent = formatLKR(printTx.reduce((s, t) => s + Number(t.profit || 0), 0));
             updatePrintPreview();
         }
 
         function onPrintServiceChange() {
             const opt = document.getElementById('printServiceType').selectedOptions[0];
-            if (opt) {
-                document.getElementById('printUnitCost').value = opt.dataset.cost;
-                document.getElementById('printUnitPrice').value = opt.dataset.price;
-            }
+            if (opt) { document.getElementById('printUnitCost').value = opt.dataset.cost; document.getElementById('printUnitPrice').value = opt.dataset.price; }
             updatePrintPreview();
         }
 
@@ -1151,18 +1082,7 @@
             const qty = Math.max(1, parseInt(document.getElementById('printQty').value, 10) || 1);
             const cost = Math.max(0, parseFloat(document.getElementById('printUnitCost').value) || 0) * qty;
             const revenue = Math.max(0, parseFloat(document.getElementById('printUnitPrice').value) || 0) * qty;
-
-            transactions.push({
-                id: 'tx-' + Date.now(),
-                date: nowISO(),
-                type: 'print',
-                description: desc,
-                qty,
-                revenue,
-                cost,
-                profit: revenue - cost
-            });
-
+            transactions.push({ id: 'tx-' + Date.now(), date: nowISO(), type: 'print', description: desc, qty, revenue, cost, profit: revenue - cost });
             saveData();
             renderAll();
             showToast('Print job saved!');
@@ -1171,16 +1091,10 @@
         function exportStockCheckReport() {
             const sorted = [...items].sort((a, b) => (a.category || '').localeCompare(b.category || '') || a.name.localeCompare(b.name));
             const rows = sorted.map((item, idx) => ({
-                '#': idx + 1,
-                'Category': item.category || 'Other',
-                'Item Name': item.name,
-                'System Qty': Number(item.qty || 0),
-                'Physical Count': '',
-                'Difference': '',
-                'Unit Cost (LKR)': Number(item.cost || 0),
-                'Stock Value (LKR)': Number(item.qty || 0) * Number(item.cost || 0),
-                'Status': item.qty === 0 ? 'Out of Stock' : item.qty <= item.threshold ? 'Low Stock' : 'OK',
-                'Remarks': ''
+                '#': idx + 1, 'Category': item.category || 'Other', 'Item Name': item.name,
+                'System Qty': Number(item.qty || 0), 'Physical Count': '', 'Difference': '',
+                'Unit Cost (LKR)': Number(item.cost || 0), 'Stock Value (LKR)': Number(item.qty || 0) * Number(item.cost || 0),
+                'Status': item.qty === 0 ? 'Out of Stock' : item.qty <= item.threshold ? 'Low Stock' : 'OK', 'Remarks': ''
             }));
             const ws = XLSX.utils.json_to_sheet(rows);
             const wb = XLSX.utils.book_new();
@@ -1204,8 +1118,7 @@
         }
 
         function downloadSampleTemplate() {
-            const sample = [{ name: 'Sample Notebook', category: 'Books & Paper', qty: 20, threshold: 5, cost: 150, price: 250 }];
-            const ws = XLSX.utils.json_to_sheet(sample);
+            const ws = XLSX.utils.json_to_sheet([{ name: 'Sample Notebook', category: 'Books & Paper', qty: 20, threshold: 5, cost: 150, price: 250 }]);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Template');
             XLSX.writeFile(wb, 'Inventory_Import_Template.xlsx');
@@ -1217,8 +1130,7 @@
             const reader = new FileReader();
             reader.onload = (evt) => {
                 try {
-                    const data = new Uint8Array(evt.target.result);
-                    const wb = XLSX.read(data, { type: 'array' });
+                    const wb = XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
                     const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
                     let added = 0;
                     rows.forEach(r => {
@@ -1227,9 +1139,7 @@
                         const category = (r.category || r.Category || 'Other').toString().trim();
                         if (!customCategories.some(c => c.toLowerCase() === category.toLowerCase())) customCategories.push(category);
                         items.push({
-                            id: 'item-' + Date.now() + '-' + added,
-                            name,
-                            category,
+                            id: 'item-' + Date.now() + '-' + added, name, category,
                             qty: parseInt(r.qty ?? r.Qty ?? 0, 10) || 0,
                             threshold: parseInt(r.threshold ?? r.Threshold ?? 10, 10) || 10,
                             cost: parseFloat(r.cost ?? r.Cost ?? 0) || 0,
@@ -1240,9 +1150,7 @@
                     saveData();
                     renderAll();
                     showToast(`Imported ${added} item(s)!`);
-                } catch (err) {
-                    showToast('Failed to import Excel file.', 'error');
-                }
+                } catch (_) { showToast('Failed to import Excel file.', 'error'); }
             };
             reader.readAsArrayBuffer(file);
         }
@@ -1270,24 +1178,13 @@
                     saveData();
                     renderAll();
                     showToast('Backup restored!');
-                } catch (err) {
-                    showToast('Invalid JSON backup.', 'error');
-                }
+                } catch (_) { showToast('Invalid JSON backup.', 'error'); }
             };
             reader.readAsText(file);
         }
 
-        function openSettingsModal() {
-            const m = document.getElementById('settingsModal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeSettingsModal() {
-            const m = document.getElementById('settingsModal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
+        function openSettingsModal() { const m = document.getElementById('settingsModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeSettingsModal() { const m = document.getElementById('settingsModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
         function renderAll() {
             syncCategoryDropdowns();
@@ -1298,6 +1195,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            registerAutoUpdateSW();
             loadData();
             renderAll();
         });
