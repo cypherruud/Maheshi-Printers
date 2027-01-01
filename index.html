@@ -805,9 +805,22 @@
                 }
                 const db = firebase.firestore();
                 // Valid 4-segment Firestore document path: collection/doc/collection/doc
-                const docRef = db.collection('default-app-id').doc('public').collection('data').doc('state');
+                const dataCol = db.collection('default-app-id').doc('public').collection('data');
+                const docRef = dataCol.doc('state');
 
                 updateCloudBadge('syncing', 'Connecting...');
+
+                // Auto-detect and load existing data from any document in default-app-id/public/data
+                dataCol.get().then((querySnap) => {
+                    if (!querySnap.empty) {
+                        querySnap.forEach((doc) => {
+                            const d = doc.data();
+                            if (d && (Array.isArray(d.items) && d.items.length > 0)) {
+                                applyCloudSnapshot(d);
+                            }
+                        });
+                    }
+                }).catch((e) => console.warn('Auto-scan error:', e));
 
                 docRef.onSnapshot((snap) => {
                     if (snap.exists) {
