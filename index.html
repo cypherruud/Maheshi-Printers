@@ -555,8 +555,9 @@
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${it.qty}</span>
+                        <button onclick="adjustItemQty('${it.id}', -1)" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">-1</button>
+                        <button onclick="adjustItemQty('${it.id}', 1)" class="px-2 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">+1</button>
                         <button onclick="openItemModal('${it.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Edit</button>
-                        <button onclick="deleteItem('${it.id}')" class="px-2 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold">Del</button>
                     </div>
                 </div>`;
             }).join('');
@@ -652,12 +653,13 @@
             showToast('Item removed.');
         }
 
-        // Print & Sales Handlers
-        function applyPrintPreset() {
-            const sel = document.getElementById('print-service');
-            const opt = sel.options[sel.selectedIndex];
-            document.getElementById('print-cost').value = opt.dataset.cost || 0;
-            document.getElementById('print-price').value = opt.dataset.price || 0;
+        // Safe quick stock adjustment (avoids accidental delete)
+        function adjustItemQty(id, delta) {
+            const it = items.find(x => x.id === id);
+            if (!it) return;
+            it.qty = Math.max(0, toNumber(it.qty, 0) + delta);
+            saveAll();
+            showToast(`${it.name}: ${it.qty}`);
         }
 
         function handlePrintSubmit(e) {
@@ -792,12 +794,37 @@
         function applyCloudSnapshot(data) {
             if (!data) return;
             if (Array.isArray(data.items) && data.items.length > 0) {
-                items = data.items.map(normalizeItem);
+                const cloudNormalized = data.items.map(normalizeItem);
+                const mergedMap = new Map();
+
+                // Start with existing local items so quantities are never wiped
+                items.forEach(localItem => {
+                    const key = (localItem.name || '').trim().toLowerCase() || localItem.id;
+                    mergedMap.set(key, { ...localItem });
+                });
+
+                // Merge cloud items, preserving the higher qty when duplicates/stale snapshots occur
+                cloudNormalized.forEach(cloudItem => {
+                    const key = (cloudItem.name || '').trim().toLowerCase() || cloudItem.id;
+                    const existing = mergedMap.get(key);
+                    if (!existing) {
+                        mergedMap.set(key, cloudItem);
+                    } else {
+                        mergedMap.set(key, {
+                            ...existing,
+                            ...cloudItem,
+                            id: existing.id || cloudItem.id,
+                            qty: Math.max(toNumber(existing.qty, 0), toNumber(cloudItem.qty, 0))
+                        });
+                    }
+                });
+
+                items = Array.from(mergedMap.values());
             }
-            if (Array.isArray(data.transactions)) {
+            if (Array.isArray(data.transactions) && data.transactions.length > 0) {
                 transactions = data.transactions;
             }
-            if (Array.isArray(data.customCategories)) {
+            if (Array.isArray(data.customCategories) && data.customCategories.length > 0) {
                 customCategories = data.customCategories;
             }
             saveAll(false);
