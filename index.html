@@ -79,7 +79,7 @@
             </div>
 
             <!-- KPI Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Revenue</p>
@@ -90,19 +90,35 @@
                 </div>
                 <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Cost</p>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Cost (COGS)</p>
                         <p id="kpi-cost" class="text-xl font-extrabold text-slate-900 mt-1">LKR 0.00</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">COGS & print supplies</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Items & print supplies</p>
                     </div>
                     <div class="w-11 h-11 rounded-2xl bg-amber-50 flex items-center justify-center text-xl">🧾</div>
                 </div>
                 <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Net Profit</p>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Gross Profit</p>
                         <p id="kpi-profit" class="text-xl font-extrabold text-emerald-600 mt-1">LKR 0.00</p>
                         <p id="kpi-margin" class="text-[11px] text-slate-500 mt-0.5">0.0% margin</p>
                     </div>
                     <div class="w-11 h-11 rounded-2xl bg-emerald-50 flex items-center justify-center text-xl">📈</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Expenses</p>
+                        <p id="kpi-expenses" class="text-xl font-extrabold text-rose-600 mt-1">LKR 0.00</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Bills, ink, rent, etc.</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl bg-rose-50 flex items-center justify-center text-xl">💸</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-emerald-200/80 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">True Net Profit</p>
+                        <p id="kpi-true-profit" class="text-xl font-extrabold text-emerald-700 mt-1">LKR 0.00</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Gross Profit − Expenses</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center text-xl">🏆</div>
                 </div>
                 <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
@@ -246,7 +262,88 @@
             </div>
         </section>
 
-        <!-- 5. EXCEL & BACKUP VIEW -->
+        <!-- 5. EXPENSES & CASH FLOW VIEW -->
+        <section id="view-cashflow" class="hidden space-y-4">
+            <div>
+                <h2 class="font-bold text-slate-900 text-lg">Expenses & Cash Flow</h2>
+                <p class="text-xs text-slate-500">Track daily shop expenses and balance your cash drawer.</p>
+            </div>
+
+            <!-- Cash Drawer Balance Card -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Daily Cash Drawer Balance</h3>
+                    <input type="date" id="cash-date-picker" onchange="renderCashFlow()" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label for="opening-cash-input" class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Cash (LKR)</label>
+                        <input type="number" id="opening-cash-input" step="0.01" min="0" placeholder="0" oninput="saveCashDrawerInputs()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label for="actual-cash-input" class="block text-[11px] font-semibold text-slate-600 mb-1">Actual Cash Counted</label>
+                        <input type="number" id="actual-cash-input" step="0.01" min="0" placeholder="0" oninput="saveCashDrawerInputs()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                    <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100">
+                        <p class="text-[10px] font-bold text-emerald-700">Cash In</p>
+                        <p id="cf-cash-in" class="text-xs font-extrabold text-emerald-800 mt-0.5">0.00</p>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-100">
+                        <p class="text-[10px] font-bold text-rose-700">Cash Out</p>
+                        <p id="cf-cash-out" class="text-xs font-extrabold text-rose-800 mt-0.5">0.00</p>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100">
+                        <p class="text-[10px] font-bold text-indigo-700">Expected</p>
+                        <p id="cf-expected" class="text-xs font-extrabold text-indigo-800 mt-0.5">0.00</p>
+                    </div>
+                </div>
+                <div id="cf-balance-status" class="p-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold text-center">
+                    Enter Actual Cash Counted to check balance.
+                </div>
+            </div>
+
+            <!-- Add Expense Form -->
+            <form onsubmit="handleExpenseSubmit(event)" class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+                <h3 class="font-bold text-slate-900 text-sm">Record New Expense</h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label for="exp-category" class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                        <select id="exp-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500">
+                            <option value="Electricity Bill">Electricity Bill</option>
+                            <option value="Water Bill">Water Bill</option>
+                            <option value="Shop Rent">Shop Rent</option>
+                            <option value="Ink & Toner">Ink & Toner</option>
+                            <option value="A4 Paper Bundles">A4 Paper Bundles</option>
+                            <option value="Stationery Restock">Stationery Restock</option>
+                            <option value="Staff / Tea / Other">Staff / Tea / Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="exp-amount" class="block text-xs font-semibold text-slate-600 mb-1">Amount (LKR)</label>
+                        <input type="number" id="exp-amount" step="0.01" min="0.01" required placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label for="exp-desc" class="block text-xs font-semibold text-slate-600 mb-1">Description / Note</label>
+                    <input type="text" id="exp-desc" placeholder="e.g. Monthly CEB Bill, Black Ink Bottle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+                    Save Expense
+                </button>
+            </form>
+
+            <!-- Recent Expenses List -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                <h3 class="font-bold text-slate-900 text-sm mb-3">Recent Expenses</h3>
+                <div id="expenses-list" class="space-y-2 max-h-96 overflow-y-auto">
+                    <p class="text-xs text-slate-400 text-center py-4">No expenses recorded yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. EXCEL & BACKUP VIEW -->
         <section id="view-excel" class="hidden space-y-4">
             <div>
                 <h2 class="font-bold text-slate-900 text-lg">Excel & Backup</h2>
@@ -281,7 +378,7 @@
 
     <!-- Bottom Navigation Bar -->
     <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe">
-        <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
+        <div class="max-w-5xl mx-auto grid grid-cols-6 h-16">
             <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-indigo-600">
                 <span class="text-lg">📊</span>
                 <span class="text-[10px] font-bold">Home</span>
@@ -297,6 +394,10 @@
             <button type="button" onclick="switchTab('sales')" id="nav-sales" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
                 <span class="text-lg">🧾</span>
                 <span class="text-[10px] font-semibold">Sales</span>
+            </button>
+            <button type="button" onclick="switchTab('cashflow')" id="nav-cashflow" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+                <span class="text-lg">💸</span>
+                <span class="text-[10px] font-semibold">Cash</span>
             </button>
             <button type="button" onclick="switchTab('excel')" id="nav-excel" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
                 <span class="text-lg">📄</span>
@@ -404,11 +505,15 @@
         const TX_KEY = 'maheshi_printers_tx_v1';
         const CAT_KEY = 'maheshi_printers_cats_v1';
         const SERVICES_KEY = 'maheshi_printers_services_v1';
+        const EXPENSES_KEY = 'maheshi_printers_expenses_v1';
+        const DRAWER_KEY = 'maheshi_printers_drawer_v1';
 
         let items = [];
         let transactions = [];
         let customCategories = [];
         let customServices = [];
+        let expenses = [];
+        let cashDrawerByDate = {};
         let activePeriod = 'all';
         let selectedCustomDate = '';
         let trendChartInstance = null;
@@ -463,10 +568,14 @@
                 const rawTx = JSON.parse(localStorage.getItem(TX_KEY) || '[]');
                 const rawCats = JSON.parse(localStorage.getItem(CAT_KEY) || '[]');
                 const rawServices = JSON.parse(localStorage.getItem(SERVICES_KEY) || '[]');
+                const rawExpenses = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]');
+                const rawDrawer = JSON.parse(localStorage.getItem(DRAWER_KEY) || '{}');
                 if (Array.isArray(rawItems)) items = rawItems.map(normalizeItem);
                 if (Array.isArray(rawTx)) transactions = rawTx;
                 if (Array.isArray(rawCats)) customCategories = rawCats;
                 if (Array.isArray(rawServices)) customServices = rawServices;
+                if (Array.isArray(rawExpenses)) expenses = rawExpenses;
+                if (rawDrawer && typeof rawDrawer === 'object') cashDrawerByDate = rawDrawer;
             } catch (e) {
                 console.warn('Local load error:', e);
             }
@@ -478,6 +587,8 @@
                 localStorage.setItem(TX_KEY, JSON.stringify(transactions));
                 localStorage.setItem(CAT_KEY, JSON.stringify(customCategories));
                 localStorage.setItem(SERVICES_KEY, JSON.stringify(customServices));
+                localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
+                localStorage.setItem(DRAWER_KEY, JSON.stringify(cashDrawerByDate));
             } catch (e) {
                 console.warn('Local save error:', e);
             }
@@ -489,7 +600,7 @@
 
         // UI Navigation
         function switchTab(tab) {
-            ['dashboard', 'stock', 'print', 'sales', 'excel'].forEach(id => {
+            ['dashboard', 'stock', 'print', 'sales', 'cashflow', 'excel'].forEach(id => {
                 const v = document.getElementById('view-' + id);
                 if (v) v.classList.toggle('hidden', id !== tab);
                 const btn = document.getElementById('nav-' + id);
@@ -502,6 +613,7 @@
             if (tab === 'stock') renderStock();
             if (tab === 'sales') renderSales();
             if (tab === 'print') renderServiceOptions();
+            if (tab === 'cashflow') renderCashFlow();
         }
 
         function setPeriod(p) {
@@ -541,15 +653,15 @@
             return `${y}-${m}-${day}`;
         }
 
-        function filterTransactionsByPeriod() {
+        function filterByActivePeriod(list) {
             const now = new Date();
             const todayKey = getLocalDateKey(now);
-            return transactions.filter(tx => {
+            return list.filter(item => {
                 if (activePeriod === 'all') return true;
-                const d = new Date(tx.date || Date.now());
-                const txKey = getLocalDateKey(d);
-                if (activePeriod === 'custom' && selectedCustomDate) return txKey === selectedCustomDate;
-                if (activePeriod === 'today') return txKey === todayKey;
+                const d = new Date(item.date || Date.now());
+                const itemKey = getLocalDateKey(d);
+                if (activePeriod === 'custom' && selectedCustomDate) return itemKey === selectedCustomDate;
+                if (activePeriod === 'today') return itemKey === todayKey;
                 if (activePeriod === 'week') {
                     const diff = (now - d) / (1000 * 60 * 60 * 24);
                     return diff <= 7;
@@ -562,10 +674,13 @@
         }
 
         function renderDashboard() {
-            const filteredTx = filterTransactionsByPeriod();
+            const filteredTx = filterByActivePeriod(transactions);
+            const filteredExp = filterByActivePeriod(expenses);
             const revenue = filteredTx.reduce((s, t) => s + toNumber(t.revenue), 0);
             const cost = filteredTx.reduce((s, t) => s + toNumber(t.cost), 0);
             const profit = revenue - cost;
+            const totalExpenses = filteredExp.reduce((s, ex) => s + toNumber(ex.amount), 0);
+            const trueNetProfit = profit - totalExpenses;
             const margin = revenue > 0 ? ((profit / revenue) * 100).toFixed(1) : '0.0';
             const stockValue = items.reduce((s, it) => s + (toNumber(it.qty) * toNumber(it.cost)), 0);
             const lowItems = items.filter(it => it.qty <= it.lowThreshold);
@@ -574,6 +689,8 @@
             document.getElementById('kpi-cost').textContent = formatLKR(cost);
             document.getElementById('kpi-profit').textContent = formatLKR(profit);
             document.getElementById('kpi-margin').textContent = margin + '% margin';
+            document.getElementById('kpi-expenses').textContent = formatLKR(totalExpenses);
+            document.getElementById('kpi-true-profit').textContent = formatLKR(trueNetProfit);
             document.getElementById('kpi-stock-value').textContent = formatLKR(stockValue);
             document.getElementById('kpi-low-stock').textContent = `${lowItems.length} low stock items`;
 
@@ -1026,6 +1143,110 @@
             showToast('Sale completed!');
         }
 
+        // Expenses & Cash Flow
+        function handleExpenseSubmit(e) {
+            e.preventDefault();
+            const category = document.getElementById('exp-category').value;
+            const amount = toNumber(document.getElementById('exp-amount').value, 0);
+            const description = document.getElementById('exp-desc').value.trim() || category;
+            if (amount <= 0) return;
+            expenses.unshift({
+                id: 'exp_' + Date.now(),
+                date: new Date().toISOString(),
+                category,
+                description,
+                amount
+            });
+            document.getElementById('exp-amount').value = '';
+            document.getElementById('exp-desc').value = '';
+            saveAll();
+            showToast('Expense recorded!');
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(ex => ex.id !== id);
+            saveAll();
+            showToast('Expense deleted');
+        }
+
+        function saveCashDrawerInputs() {
+            const dp = document.getElementById('cash-date-picker');
+            const dateKey = (dp && dp.value) ? dp.value : getLocalDateKey(new Date());
+            const opening = toNumber(document.getElementById('opening-cash-input')?.value, 0);
+            const actualRaw = document.getElementById('actual-cash-input')?.value;
+            const actual = actualRaw === '' ? null : toNumber(actualRaw, 0);
+            cashDrawerByDate[dateKey] = { opening, actual };
+            saveAll();
+        }
+
+        function renderCashFlow() {
+            const dp = document.getElementById('cash-date-picker');
+            if (dp && !dp.value) dp.value = getLocalDateKey(new Date());
+            const dateKey = (dp && dp.value) ? dp.value : getLocalDateKey(new Date());
+
+            const drawer = cashDrawerByDate[dateKey] || { opening: 0, actual: null };
+            const openIn = document.getElementById('opening-cash-input');
+            const actIn = document.getElementById('actual-cash-input');
+            if (openIn && document.activeElement !== openIn) openIn.value = drawer.opening || '';
+            if (actIn && document.activeElement !== actIn) actIn.value = drawer.actual !== null && drawer.actual !== undefined ? drawer.actual : '';
+
+            const cashIn = transactions
+                .filter(tx => getLocalDateKey(tx.date) === dateKey)
+                .reduce((s, tx) => s + toNumber(tx.revenue), 0);
+            const cashOut = expenses
+                .filter(ex => getLocalDateKey(ex.date) === dateKey)
+                .reduce((s, ex) => s + toNumber(ex.amount), 0);
+            const expected = toNumber(drawer.opening, 0) + cashIn - cashOut;
+
+            const inEl = document.getElementById('cf-cash-in');
+            const outEl = document.getElementById('cf-cash-out');
+            const expEl = document.getElementById('cf-expected');
+            if (inEl) inEl.textContent = cashIn.toFixed(2);
+            if (outEl) outEl.textContent = cashOut.toFixed(2);
+            if (expEl) expEl.textContent = expected.toFixed(2);
+
+            const statusEl = document.getElementById('cf-balance-status');
+            if (statusEl) {
+                if (drawer.actual === null || drawer.actual === undefined) {
+                    statusEl.className = 'p-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold text-center';
+                    statusEl.textContent = 'Enter Actual Cash Counted to check balance.';
+                } else {
+                    const diff = toNumber(drawer.actual, 0) - expected;
+                    if (Math.abs(diff) < 0.01) {
+                        statusEl.className = 'p-2.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold text-center';
+                        statusEl.textContent = '✅ Drawer Balanced (Exact Match)';
+                    } else if (diff < 0) {
+                        statusEl.className = 'p-2.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold text-center';
+                        statusEl.textContent = `⚠️ Shortage: ${formatLKR(Math.abs(diff))}`;
+                    } else {
+                        statusEl.className = 'p-2.5 rounded-xl bg-amber-100 text-amber-800 text-xs font-bold text-center';
+                        statusEl.textContent = `ℹ️ Excess Cash: ${formatLKR(diff)}`;
+                    }
+                }
+            }
+
+            const expList = document.getElementById('expenses-list');
+            if (!expList) return;
+            if (expenses.length === 0) {
+                expList.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">No expenses recorded yet.</p>';
+                return;
+            }
+            expList.innerHTML = expenses.slice(0, 50).map(ex => {
+                const d = new Date(ex.date || Date.now());
+                return `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-rose-50/60 border border-rose-100">
+                    <div class="min-w-0 pr-2">
+                        <p class="text-xs font-bold text-slate-800 truncate">${ex.description}</p>
+                        <p class="text-[10px] text-slate-500">${d.toLocaleString()} • ${ex.category}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <p class="text-xs font-bold text-rose-600">-${formatLKR(ex.amount)}</p>
+                        <button type="button" onclick="deleteExpense('${ex.id}')" class="px-2 py-1 rounded-lg bg-white text-rose-600 text-[10px] font-bold border border-rose-200 hover:bg-rose-100">Del</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
         // Excel & JSON Backup
         function handleExcelImport(e) {
             const file = e.target.files?.[0];
@@ -1092,6 +1313,8 @@
                 transactions,
                 customCategories,
                 customServices,
+                expenses,
+                cashDrawerByDate,
                 exportedAt: new Date().toISOString()
             };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1115,6 +1338,8 @@
                     if (Array.isArray(data.transactions)) transactions = data.transactions;
                     if (Array.isArray(data.customCategories)) customCategories = data.customCategories;
                     if (Array.isArray(data.customServices)) customServices = data.customServices;
+                    if (Array.isArray(data.expenses)) expenses = data.expenses;
+                    if (data.cashDrawerByDate && typeof data.cashDrawerByDate === 'object') cashDrawerByDate = data.cashDrawerByDate;
                     saveAll();
                     showToast('Backup restored!');
                 } catch (err) {
@@ -1174,6 +1399,12 @@
             if (Array.isArray(data.customServices) && data.customServices.length > 0) {
                 customServices = data.customServices;
             }
+            if (Array.isArray(data.expenses) && data.expenses.length > 0) {
+                expenses = data.expenses;
+            }
+            if (data.cashDrawerByDate && typeof data.cashDrawerByDate === 'object') {
+                cashDrawerByDate = { ...cashDrawerByDate, ...data.cashDrawerByDate };
+            }
             saveAll(false);
         }
 
@@ -1182,6 +1413,7 @@
             renderStock();
             renderSales();
             renderServiceOptions();
+            renderCashFlow();
         }
 
         // Firebase Initialization (Valid 4-segment Firestore document path)
@@ -1235,6 +1467,8 @@
                             transactions: currentTx,
                             customCategories: customCategories,
                             customServices: customServices,
+                            expenses: expenses,
+                            cashDrawerByDate: cashDrawerByDate,
                             updatedAt: new Date().toISOString()
                         }, { merge: true });
                         updateCloudBadge('synced', 'Cloud Synced');
