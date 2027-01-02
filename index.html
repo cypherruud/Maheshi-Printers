@@ -28,7 +28,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Top Header (Clean - No redundant Add Stock button) -->
+    <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3">
         <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -67,65 +67,78 @@
                 <h2 class="font-bold text-slate-900 text-sm">Performance Overview</h2>
                 <p class="text-xs text-slate-500 mt-0.5 mb-3">Switch period to inspect Daily, Weekly, Monthly, or All-Time figures.</p>
                 <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                    <button onclick="setPeriod('today')" id="period-today" class="period-btn py-2 text-xs font-semibold rounded-lg text-slate-600 transition">Today</button>
-                    <button onclick="setPeriod('week')" id="period-week" class="period-btn py-2 text-xs font-semibold rounded-lg text-slate-600 transition">This Week</button>
-                    <button onclick="setPeriod('month')" id="period-month" class="period-btn py-2 text-xs font-semibold rounded-lg text-slate-600 transition">This Month</button>
-                    <button onclick="setPeriod('all')" id="period-all" class="period-btn py-2 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition">All Time</button>
+                    <button type="button" onclick="setPeriod('today')" id="period-today" class="period-btn py-2 text-xs font-semibold rounded-lg text-slate-600 transition">Today</button>
+                    <button type="button" onclick="setPeriod('week')" id="period-week" class="period-btn py-2 text-xs font-semibold rounded-lg text-slate-600 transition">This Week</button>
+                    <button type="button" onclick="setPeriod('month')" id="period-month" class="period-btn py-2 text-xs font-semibold rounded-lg text-slate-600 transition">This Month</button>
+                    <button type="button" onclick="setPeriod('all')" id="period-all" class="period-btn py-2 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition">All Time</button>
+                </div>
+                <div class="mt-3 flex items-center gap-2">
+                    <label for="dashboard-date-picker" class="text-[11px] font-semibold text-slate-500 shrink-0">Inspect Date:</label>
+                    <input type="date" id="dashboard-date-picker" onchange="setCustomDate(this.value)" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500">
                 </div>
             </div>
 
             <!-- KPI Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-start justify-between">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Revenue</p>
-                        <p id="kpi-revenue" class="text-2xl font-extrabold text-slate-900 mt-1">LKR 0.00</p>
-                        <p class="text-[11px] text-slate-500 mt-1">Sales & print income</p>
+                        <p id="kpi-revenue" class="text-xl font-extrabold text-slate-900 mt-1">LKR 0.00</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Sales & print income</p>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">💰</div>
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 flex items-center justify-center text-xl">💰</div>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-start justify-between">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Cost</p>
-                        <p id="kpi-cost" class="text-2xl font-extrabold text-slate-900 mt-1">LKR 0.00</p>
-                        <p class="text-[11px] text-slate-500 mt-1">COGS & print supplies</p>
+                        <p id="kpi-cost" class="text-xl font-extrabold text-slate-900 mt-1">LKR 0.00</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">COGS & print supplies</p>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">🧾</div>
+                    <div class="w-11 h-11 rounded-2xl bg-amber-50 flex items-center justify-center text-xl">🧾</div>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-start justify-between">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Net Profit</p>
-                        <p id="kpi-profit" class="text-2xl font-extrabold text-emerald-600 mt-1">LKR 0.00</p>
-                        <p id="kpi-margin" class="text-[11px] text-slate-500 mt-1">0.0% margin</p>
+                        <p id="kpi-profit" class="text-xl font-extrabold text-emerald-600 mt-1">LKR 0.00</p>
+                        <p id="kpi-margin" class="text-[11px] text-slate-500 mt-0.5">0.0% margin</p>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">📈</div>
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 flex items-center justify-center text-xl">📈</div>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-start justify-between">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Stock Value</p>
-                        <p id="kpi-stock-value" class="text-2xl font-extrabold text-slate-900 mt-1">LKR 0.00</p>
-                        <p id="kpi-low-stock" class="text-[11px] text-rose-500 font-medium mt-1">0 low stock items</p>
+                        <p id="kpi-stock-value" class="text-xl font-extrabold text-slate-900 mt-1">LKR 0.00</p>
+                        <p id="kpi-low-stock" class="text-[11px] text-rose-500 font-semibold mt-0.5">0 low stock items</p>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">📦</div>
+                    <div class="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-xl">📦</div>
                 </div>
             </div>
 
             <!-- Charts -->
             <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-                <h3 class="font-bold text-slate-900 text-sm mb-3">Revenue, Cost & Profit Summary</h3>
-                <div class="h-56 relative">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Daily Trend (Revenue, Cost & Profit)</h3>
+                    <span class="text-[10px] font-semibold text-slate-400">Today vs Yesterday</span>
+                </div>
+                <div id="today-vs-yesterday-strip" class="grid grid-cols-3 gap-2 mb-3 text-center"></div>
+                <div class="h-60 relative">
                     <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Daily Comparison Breakdown -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                <h3 class="font-bold text-slate-900 text-sm mb-3">Daily Comparison (Day by Day)</h3>
+                <div id="daily-comparison-list" class="space-y-2 max-h-64 overflow-y-auto">
+                    <p class="text-xs text-slate-400 text-center py-4">No daily data yet.</p>
                 </div>
             </div>
 
             <!-- Low Stock Alerts -->
             <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-bold text-slate-900 text-sm">Low Stock Alerts</h3>
-                    <button onclick="switchTab('stock')" class="text-xs font-semibold text-indigo-600">View Stock →</button>
-                </div>
-                <div id="dashboard-low-stock-list" class="space-y-2 max-h-60 overflow-y-auto">
-                    <p class="text-xs text-slate-400 text-center py-4">No low stock items.</p>
+                <h3 class="font-bold text-slate-900 text-sm mb-3">Low Stock Alerts</h3>
+                <div id="dashboard-low-stock-list" class="space-y-2 max-h-64 overflow-y-auto">
+                    <p class="text-xs text-slate-400 text-center py-4">All items are well stocked.</p>
                 </div>
             </div>
         </section>
@@ -137,7 +150,7 @@
                     <h2 class="font-bold text-slate-900 text-lg">Inventory & Stock</h2>
                     <p id="stock-count-label" class="text-xs text-slate-500">0 items total</p>
                 </div>
-                <button onclick="openItemModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                <button type="button" onclick="openItemModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
                     + Add Stock
                 </button>
             </div>
@@ -161,40 +174,27 @@
 
             <form onsubmit="handlePrintSubmit(event)" class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Service Type</label>
-                    <select id="print-service" onchange="applyPrintPreset()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500">
-                        <optgroup label="Print & Photocopy">
-                            <option value="B&W Photocopy (A4)" data-cost="4" data-price="10">B&W Photocopy (A4)</option>
-                            <option value="B&W Printout (A4)" data-cost="5" data-price="15">B&W Printout (A4)</option>
-                            <option value="Color Printout (A4)" data-cost="20" data-price="60">Color Printout (A4)</option>
-                            <option value="Color Photocopy (A4)" data-cost="25" data-price="70">Color Photocopy (A4)</option>
-                            <option value="Lamination (A4)" data-cost="40" data-price="120">Lamination (A4)</option>
-                            <option value="Spiral Binding" data-cost="80" data-price="250">Spiral Binding</option>
-                        </optgroup>
-                        <optgroup label="Type Setting & Design">
-                            <option value="CV Type Setting" data-cost="0" data-price="300">CV Type Setting</option>
-                            <option value="Official Letter / Application" data-cost="0" data-price="150">Official Letter / Application</option>
-                            <option value="Cover Page / Cover Letter" data-cost="0" data-price="200">Cover Page / Cover Letter</option>
-                            <option value="Sinhala / English Typing (1 Page)" data-cost="0" data-price="100">Sinhala / English Typing (1 Page)</option>
-                        </optgroup>
-                        <option value="Other Service" data-cost="0" data-price="0">Other Service</option>
-                    </select>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="print-service" class="block text-xs font-semibold text-slate-600">Service Type</label>
+                        <button type="button" onclick="openServiceModal()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-700">+ Add Service</button>
+                    </div>
+                    <select id="print-service" onchange="applyPrintPreset()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500"></select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Custom Description / Note <span class="text-slate-400 font-normal">(Optional)</span></label>
+                    <label for="print-custom-desc" class="block text-xs font-semibold text-slate-600 mb-1">Custom Description / Note <span class="text-slate-400 font-normal">(Optional)</span></label>
                     <input type="text" id="print-custom-desc" placeholder="e.g. CV Editing + 2 Color Prints" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Qty / Pages</label>
+                        <label for="print-qty" class="block text-xs font-semibold text-slate-600 mb-1">Qty / Pages</label>
                         <input type="number" id="print-qty" value="1" min="1" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Unit Cost</label>
+                        <label for="print-cost" class="block text-xs font-semibold text-slate-600 mb-1">Unit Cost</label>
                         <input type="number" id="print-cost" value="4" step="0.01" min="0" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Unit Price</label>
+                        <label for="print-price" class="block text-xs font-semibold text-slate-600 mb-1">Unit Price</label>
                         <input type="number" id="print-price" value="10" step="0.01" min="0" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                 </div>
@@ -202,6 +202,17 @@
                     Record Print Job
                 </button>
             </form>
+
+            <!-- Custom Services Manager -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-slate-900 text-sm">My Custom Services</h3>
+                    <button type="button" onclick="openServiceModal()" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold hover:bg-indigo-100 transition">+ Add New Service</button>
+                </div>
+                <div id="custom-services-list" class="space-y-2">
+                    <p class="text-xs text-slate-400 text-center py-2">No custom services added yet.</p>
+                </div>
+            </div>
         </section>
 
         <!-- 4. SALES VIEW -->
@@ -213,13 +224,13 @@
 
             <form onsubmit="handleSaleSubmit(event)" class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Select Item</label>
+                    <label for="sale-item-select" class="block text-xs font-semibold text-slate-600 mb-1">Select Item</label>
                     <select id="sale-item-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500">
                         <option value="">Choose an item...</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity Sold</label>
+                    <label for="sale-qty" class="block text-xs font-semibold text-slate-600 mb-1">Quantity Sold</label>
                     <input type="number" id="sale-qty" value="1" min="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                 </div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
@@ -246,14 +257,17 @@
                 <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
                     <h3 class="font-bold text-sm text-slate-900">Import Stock from Excel</h3>
                     <input type="file" id="excel-import-input" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event)" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
-                    <button onclick="exportInventoryExcel()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+                    <button type="button" onclick="exportInventoryExcel()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
                         Export Current Inventory (.xlsx)
+                    </button>
+                    <button type="button" onclick="exportTransactionsExcel()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">
+                        Export Transactions (.xlsx)
                     </button>
                 </div>
 
                 <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
                     <h3 class="font-bold text-sm text-slate-900">Full JSON Backup & Restore</h3>
-                    <button onclick="downloadJsonBackup()" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+                    <button type="button" onclick="downloadJsonBackup()" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
                         Download Full Backup (.json)
                     </button>
                     <label class="block w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold text-center cursor-pointer hover:bg-slate-200 transition">
@@ -268,23 +282,23 @@
     <!-- Bottom Navigation Bar -->
     <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe">
         <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
-            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-indigo-600">
+            <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-indigo-600">
                 <span class="text-lg">📊</span>
                 <span class="text-[10px] font-bold">Home</span>
             </button>
-            <button onclick="switchTab('stock')" id="nav-stock" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+            <button type="button" onclick="switchTab('stock')" id="nav-stock" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
                 <span class="text-lg">📦</span>
                 <span class="text-[10px] font-semibold">Stock</span>
             </button>
-            <button onclick="switchTab('print')" id="nav-print" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+            <button type="button" onclick="switchTab('print')" id="nav-print" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
                 <span class="text-lg">🖨️</span>
                 <span class="text-[10px] font-semibold">Print</span>
             </button>
-            <button onclick="switchTab('sales')" id="nav-sales" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+            <button type="button" onclick="switchTab('sales')" id="nav-sales" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
                 <span class="text-lg">🧾</span>
                 <span class="text-[10px] font-semibold">Sales</span>
             </button>
-            <button onclick="switchTab('excel')" id="nav-excel" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+            <button type="button" onclick="switchTab('excel')" id="nav-excel" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
                 <span class="text-lg">📄</span>
                 <span class="text-[10px] font-semibold">Excel</span>
             </button>
@@ -296,40 +310,74 @@
         <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 id="item-modal-title" class="font-bold text-slate-900 text-base">Add Stock Item</h3>
-                <button onclick="closeItemModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">×</button>
+                <button type="button" onclick="closeItemModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">×</button>
             </div>
             <form onsubmit="handleItemSave(event)" class="space-y-3">
                 <input type="hidden" id="item-id">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Item Name</label>
+                    <label for="item-name" class="block text-xs font-semibold text-slate-600 mb-1">Item Name</label>
                     <input type="text" id="item-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
-                        <input type="text" id="item-category" placeholder="Stationery" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        <label for="item-category" class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                        <input type="text" id="item-category" placeholder="Stationery" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Stock Qty</label>
+                        <label for="item-qty" class="block text-xs font-semibold text-slate-600 mb-1">Stock Qty</label>
                         <input type="number" id="item-qty" min="0" value="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Unit Cost</label>
+                        <label for="item-cost" class="block text-xs font-semibold text-slate-600 mb-1">Unit Cost</label>
                         <input type="number" id="item-cost" step="0.01" min="0" value="0" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Sell Price</label>
+                        <label for="item-price" class="block text-xs font-semibold text-slate-600 mb-1">Sell Price</label>
                         <input type="number" id="item-price" step="0.01" min="0" value="0" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Low Alert</label>
+                        <label for="item-low" class="block text-xs font-semibold text-slate-600 mb-1">Low Alert</label>
                         <input type="number" id="item-low" min="0" value="5" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                 </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">
+                        Save Item
+                    </button>
+                    <button type="button" id="item-delete-btn" onclick="deleteCurrentItem()" class="hidden px-4 py-3 rounded-xl bg-rose-50 text-rose-600 font-bold text-sm hover:bg-rose-100 transition">
+                        Delete
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Custom Service Modal -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 text-base">Add New Service Type</h3>
+                <button type="button" onclick="closeServiceModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">×</button>
+            </div>
+            <form onsubmit="handleServiceSave(event)" class="space-y-3">
+                <div>
+                    <label for="new-service-name" class="block text-xs font-semibold text-slate-600 mb-1">Service Name</label>
+                    <input type="text" id="new-service-name" placeholder="e.g. Sticker Edit" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label for="new-service-cost" class="block text-xs font-semibold text-slate-600 mb-1">Default Cost</label>
+                        <input type="number" id="new-service-cost" step="0.01" min="0" value="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label for="new-service-price" class="block text-xs font-semibold text-slate-600 mb-1">Default Price</label>
+                        <input type="number" id="new-service-price" step="0.01" min="0" value="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                </div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">
-                    Save Item
+                    Save Service Preset
                 </button>
             </form>
         </div>
@@ -340,11 +388,11 @@
         <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="font-bold text-slate-900 text-base">Cloud Sync Status</h3>
-                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">×</button>
+                <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">×</button>
             </div>
             <p class="text-xs text-slate-600">Connected to Firebase project: <strong class="text-slate-900">maheshi-printers</strong></p>
             <p class="text-[11px] text-slate-500">Path: <code>default-app-id/public/data/state</code></p>
-            <button onclick="forceCloudSync()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">
+            <button type="button" onclick="forceCloudSync()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">
                 Sync Now
             </button>
         </div>
@@ -355,27 +403,39 @@
         const ITEMS_KEY = 'maheshi_printers_items_v1';
         const TX_KEY = 'maheshi_printers_tx_v1';
         const CAT_KEY = 'maheshi_printers_cats_v1';
+        const SERVICES_KEY = 'maheshi_printers_services_v1';
 
         let items = [];
         let transactions = [];
         let customCategories = [];
+        let customServices = [];
         let activePeriod = 'all';
+        let selectedCustomDate = '';
         let trendChartInstance = null;
 
-        // Safe numeric parser that handles "LKR 100", "1,200", etc.
-        function toNumber(val, fallback = 0) {
-            if (typeof val === 'number' && !isNaN(val)) return val;
-            if (val === null || val === undefined) return fallback;
-            const cleaned = String(val).replace(/[^0-9.-]/g, '');
-            const num = parseFloat(cleaned);
-            return isNaN(num) ? fallback : num;
+        const DEFAULT_SERVICES = [
+            { group: 'Print & Photocopy', name: 'B&W Photocopy (A4)', cost: 4, price: 10 },
+            { group: 'Print & Photocopy', name: 'B&W Printout (A4)', cost: 5, price: 15 },
+            { group: 'Print & Photocopy', name: 'Color Printout (A4)', cost: 20, price: 60 },
+            { group: 'Print & Photocopy', name: 'Color Photocopy (A4)', cost: 25, price: 70 },
+            { group: 'Print & Photocopy', name: 'Lamination (A4)', cost: 40, price: 120 },
+            { group: 'Print & Photocopy', name: 'Spiral Binding', cost: 80, price: 250 },
+            { group: 'Type Setting & Design', name: 'CV Type Setting', cost: 0, price: 300 },
+            { group: 'Type Setting & Design', name: 'Official Letter / Application', cost: 0, price: 150 },
+            { group: 'Type Setting & Design', name: 'Cover Page / Cover Letter', cost: 0, price: 200 },
+            { group: 'Type Setting & Design', name: 'Sinhala / English Typing (1 Page)', cost: 0, price: 100 },
+            { group: 'Other', name: 'Other Service', cost: 0, price: 0 }
+        ];
+
+        function toNumber(v, fallback = 0) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : fallback;
         }
 
-        // Normalize item object so quantity is never accidentally lost
         function normalizeItem(raw) {
-            const qtyVal = raw.qty ?? raw.quantity ?? raw['Stock Qty'] ?? raw['System Qty'] ?? raw.stock ?? 0;
+            const qtyVal = raw.qty ?? raw.quantity ?? raw.stock ?? raw['Stock Qty'] ?? 0;
             return {
-                id: raw.id || ('item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+                id: String(raw.id || ('item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7))),
                 name: String(raw.name ?? raw.itemName ?? raw['Item Name'] ?? 'Unnamed Item').trim(),
                 category: String(raw.category ?? raw.Category ?? 'Stationery').trim(),
                 qty: Math.max(0, Math.round(toNumber(qtyVal, 0))),
@@ -387,6 +447,7 @@
 
         function showToast(msg) {
             const t = document.getElementById('toast');
+            if (!t) return;
             t.textContent = msg;
             t.classList.remove('hidden');
             setTimeout(() => t.classList.add('hidden'), 2600);
@@ -401,9 +462,11 @@
                 const rawItems = JSON.parse(localStorage.getItem(ITEMS_KEY) || '[]');
                 const rawTx = JSON.parse(localStorage.getItem(TX_KEY) || '[]');
                 const rawCats = JSON.parse(localStorage.getItem(CAT_KEY) || '[]');
+                const rawServices = JSON.parse(localStorage.getItem(SERVICES_KEY) || '[]');
                 if (Array.isArray(rawItems)) items = rawItems.map(normalizeItem);
                 if (Array.isArray(rawTx)) transactions = rawTx;
                 if (Array.isArray(rawCats)) customCategories = rawCats;
+                if (Array.isArray(rawServices)) customServices = rawServices;
             } catch (e) {
                 console.warn('Local load error:', e);
             }
@@ -414,6 +477,7 @@
                 localStorage.setItem(ITEMS_KEY, JSON.stringify(items));
                 localStorage.setItem(TX_KEY, JSON.stringify(transactions));
                 localStorage.setItem(CAT_KEY, JSON.stringify(customCategories));
+                localStorage.setItem(SERVICES_KEY, JSON.stringify(customServices));
             } catch (e) {
                 console.warn('Local save error:', e);
             }
@@ -426,18 +490,25 @@
         // UI Navigation
         function switchTab(tab) {
             ['dashboard', 'stock', 'print', 'sales', 'excel'].forEach(id => {
-                document.getElementById('view-' + id).classList.toggle('hidden', id !== tab);
+                const v = document.getElementById('view-' + id);
+                if (v) v.classList.toggle('hidden', id !== tab);
                 const btn = document.getElementById('nav-' + id);
-                btn.classList.toggle('text-indigo-600', id === tab);
-                btn.classList.toggle('text-slate-400', id !== tab);
+                if (btn) {
+                    btn.classList.toggle('text-indigo-600', id === tab);
+                    btn.classList.toggle('text-slate-400', id !== tab);
+                }
             });
             if (tab === 'dashboard') renderDashboard();
             if (tab === 'stock') renderStock();
             if (tab === 'sales') renderSales();
+            if (tab === 'print') renderServiceOptions();
         }
 
         function setPeriod(p) {
             activePeriod = p;
+            selectedCustomDate = '';
+            const dp = document.getElementById('dashboard-date-picker');
+            if (dp) dp.value = '';
             document.querySelectorAll('.period-btn').forEach(b => {
                 b.className = 'period-btn py-2 text-xs font-semibold rounded-lg text-slate-600 transition';
             });
@@ -448,12 +519,37 @@
             renderDashboard();
         }
 
+        function setCustomDate(dateStr) {
+            selectedCustomDate = dateStr;
+            if (dateStr) {
+                activePeriod = 'custom';
+                document.querySelectorAll('.period-btn').forEach(b => {
+                    b.className = 'period-btn py-2 text-xs font-semibold rounded-lg text-slate-600 transition';
+                });
+            } else {
+                activePeriod = 'all';
+            }
+            renderDashboard();
+        }
+
+        function getLocalDateKey(isoOrDate) {
+            const d = new Date(isoOrDate || Date.now());
+            if (isNaN(d.getTime())) return '';
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
         function filterTransactionsByPeriod() {
             const now = new Date();
+            const todayKey = getLocalDateKey(now);
             return transactions.filter(tx => {
                 if (activePeriod === 'all') return true;
                 const d = new Date(tx.date || Date.now());
-                if (activePeriod === 'today') return d.toDateString() === now.toDateString();
+                const txKey = getLocalDateKey(d);
+                if (activePeriod === 'custom' && selectedCustomDate) return txKey === selectedCustomDate;
+                if (activePeriod === 'today') return txKey === todayKey;
                 if (activePeriod === 'week') {
                     const diff = (now - d) / (1000 * 60 * 60 * 24);
                     return diff <= 7;
@@ -482,122 +578,211 @@
             document.getElementById('kpi-low-stock').textContent = `${lowItems.length} low stock items`;
 
             const lowList = document.getElementById('dashboard-low-stock-list');
-            if (lowItems.length === 0) {
-                lowList.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">All items are well stocked.</p>';
-            } else {
-                lowList.innerHTML = lowItems.slice(0, 20).map(it => `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-rose-50/70 border border-rose-100">
-                        <div>
-                            <p class="text-xs font-bold text-slate-800">${it.name}</p>
-                            <p class="text-[11px] text-slate-500">${it.category}</p>
+            if (lowList) {
+                if (lowItems.length === 0) {
+                    lowList.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">All items are well stocked.</p>';
+                } else {
+                    lowList.innerHTML = lowItems.slice(0, 20).map(it => `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-rose-50/70 border border-rose-100">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${it.name}</p>
+                                <p class="text-[11px] text-slate-500">${it.category}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">${it.qty} left</span>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">${it.qty} left</span>
-                    </div>
-                `).join('');
+                    `).join('');
+                }
             }
 
             // Chart
             const ctx = document.getElementById('trendChart');
+            const byDay = {};
+            transactions.forEach(tx => {
+                const key = getLocalDateKey(tx.date);
+                if (!key) return;
+                if (!byDay[key]) byDay[key] = { revenue: 0, cost: 0, count: 0 };
+                byDay[key].revenue += toNumber(tx.revenue);
+                byDay[key].cost += toNumber(tx.cost);
+                byDay[key].count += 1;
+            });
+            const ascDays = Object.keys(byDay).sort();
+
+            // Today vs Yesterday Strip
+            const strip = document.getElementById('today-vs-yesterday-strip');
+            if (strip) {
+                const todayD = new Date();
+                const yestD = new Date(todayD);
+                yestD.setDate(todayD.getDate() - 1);
+                const tKey = getLocalDateKey(todayD);
+                const yKey = getLocalDateKey(yestD);
+                const tData = byDay[tKey] || { revenue: 0, cost: 0 };
+                const yData = byDay[yKey] || { revenue: 0, cost: 0 };
+                const tProfit = tData.revenue - tData.cost;
+                const yProfit = yData.revenue - yData.cost;
+                const diffBadge = (curr, prev) => {
+                    const diff = curr - prev;
+                    const cls = diff >= 0 ? 'text-emerald-600' : 'text-rose-500';
+                    const arrow = diff >= 0 ? '▲' : '▼';
+                    return `<span class="text-[10px] font-bold ${cls}">${arrow} ${Math.abs(diff).toFixed(0)}</span>`;
+                };
+                strip.innerHTML = `
+                    <div class="p-2 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                        <p class="text-[10px] font-bold text-indigo-600">Revenue</p>
+                        <p class="text-xs font-extrabold text-slate-900">${tData.revenue.toFixed(0)}</p>
+                        ${diffBadge(tData.revenue, yData.revenue)}
+                    </div>
+                    <div class="p-2 rounded-xl bg-amber-50/70 border border-amber-100">
+                        <p class="text-[10px] font-bold text-amber-600">Cost</p>
+                        <p class="text-xs font-extrabold text-slate-900">${tData.cost.toFixed(0)}</p>
+                        ${diffBadge(tData.cost, yData.cost)}
+                    </div>
+                    <div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                        <p class="text-[10px] font-bold text-emerald-600">Profit</p>
+                        <p class="text-xs font-extrabold text-slate-900">${tProfit.toFixed(0)}</p>
+                        ${diffBadge(tProfit, yProfit)}
+                    </div>
+                `;
+            }
+
             if (ctx && typeof Chart !== 'undefined') {
                 if (trendChartInstance) trendChartInstance.destroy();
+                const labels = ascDays.length > 0 ? ascDays.slice(-14).map(d => d.slice(5)) : ['Today'];
+                const revSeries = ascDays.length > 0 ? ascDays.slice(-14).map(d => byDay[d].revenue) : [0];
+                const costSeries = ascDays.length > 0 ? ascDays.slice(-14).map(d => byDay[d].cost) : [0];
+                const profitSeries = ascDays.length > 0 ? ascDays.slice(-14).map(d => byDay[d].revenue - byDay[d].cost) : [0];
+
                 trendChartInstance = new Chart(ctx, {
-                    type: 'bar',
+                    type: 'line',
                     data: {
-                        labels: ['Revenue', 'Total Cost', 'Net Profit'],
-                        datasets: [{
-                            label: 'LKR',
-                            data: [revenue, cost, profit],
-                            backgroundColor: ['#4f46e5', '#f59e0b', '#10b981'],
-                            borderRadius: 8
-                        }]
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Revenue',
+                                data: revSeries,
+                                borderColor: '#4f46e5',
+                                backgroundColor: 'rgba(79, 70, 229, 0.08)',
+                                tension: 0.35,
+                                fill: true,
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'Cost',
+                                data: costSeries,
+                                borderColor: '#f59e0b',
+                                backgroundColor: 'rgba(245, 158, 11, 0.06)',
+                                tension: 0.35,
+                                fill: false,
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'Profit',
+                                data: profitSeries,
+                                borderColor: '#10b981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                                tension: 0.35,
+                                fill: true,
+                                pointRadius: 4
+                            }
+                        ]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } },
                         scales: { y: { beginAtZero: true } }
                     }
                 });
             }
+
+            // Daily Comparison Breakdown
+            const dailyList = document.getElementById('daily-comparison-list');
+            if (dailyList) {
+                const sortedDays = ascDays.slice().reverse();
+                if (sortedDays.length === 0) {
+                    dailyList.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">No daily data yet.</p>';
+                } else {
+                    dailyList.innerHTML = sortedDays.map(day => {
+                        const d = byDay[day];
+                        const p = d.revenue - d.cost;
+                        const activeCls = selectedCustomDate === day ? 'ring-2 ring-indigo-500 bg-indigo-50/50' : 'bg-slate-50';
+                        return `
+                        <button type="button" onclick="document.getElementById('dashboard-date-picker').value='${day}'; setCustomDate('${day}')" class="w-full text-left flex items-center justify-between p-2.5 rounded-xl border border-slate-100 ${activeCls} hover:bg-slate-100 transition">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${day}</p>
+                                <p class="text-[10px] text-slate-500">${d.count} transactions</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs font-bold text-slate-900">${formatLKR(d.revenue)}</p>
+                                <p class="text-[10px] font-semibold text-emerald-600">Profit: ${formatLKR(p)}</p>
+                            </div>
+                        </button>`;
+                    }).join('');
+                }
+            }
         }
 
+        // Stock Management
         function renderStock() {
-            const q = (document.getElementById('stock-search').value || '').toLowerCase();
-            const cat = document.getElementById('stock-category-filter').value;
-            const cats = [...new Set(items.map(i => i.category).filter(Boolean))].sort();
+            const search = (document.getElementById('stock-search')?.value || '').toLowerCase();
+            const catFilter = document.getElementById('stock-category-filter')?.value || '';
+
             const catSelect = document.getElementById('stock-category-filter');
-            const prevVal = catSelect.value;
-            catSelect.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
-            catSelect.value = prevVal;
+            if (catSelect) {
+                const cats = Array.from(new Set(items.map(i => i.category).filter(Boolean))).sort();
+                catSelect.innerHTML = '<option value="">All Categories</option>' +
+                    cats.map(c => `<option value="${c}" ${c === catFilter ? 'selected' : ''}>${c}</option>`).join('');
+            }
 
             const filtered = items.filter(it => {
-                const matchName = it.name.toLowerCase().includes(q);
-                const matchCat = !cat || it.category === cat;
-                return matchName && matchCat;
+                const matchText = it.name.toLowerCase().includes(search) || it.category.toLowerCase().includes(search);
+                const matchCat = !catFilter || it.category === catFilter;
+                return matchText && matchCat;
             });
 
-            document.getElementById('stock-count-label').textContent = `${filtered.length} of ${items.length} items shown`;
+            const countLbl = document.getElementById('stock-count-label');
+            if (countLbl) countLbl.textContent = `${filtered.length} of ${items.length} items shown`;
 
             const list = document.getElementById('stock-list');
+            if (!list) return;
             if (filtered.length === 0) {
-                list.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200/80">No stock items found.</div>';
+                list.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200/80">No stock items found.</div>';
                 return;
             }
+
             list.innerHTML = filtered.map(it => {
-                const badgeClass = it.qty === 0
+                const badgeCls = it.qty === 0
                     ? 'bg-rose-100 text-rose-700'
                     : (it.qty <= it.lowThreshold ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700');
                 return `
-                <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3">
-                    <div class="min-w-0">
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
                         <p class="font-bold text-slate-900 text-sm truncate">${it.name}</p>
-                        <p class="text-[11px] text-slate-500">${it.category} • Cost: ${it.cost} • Sell: ${it.price}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${it.category} • Cost: ${it.cost} • Sell: ${it.price}</p>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${it.qty}</span>
-                        <button onclick="adjustItemQty('${it.id}', -1)" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">-1</button>
-                        <button onclick="adjustItemQty('${it.id}', 1)" class="px-2 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">+1</button>
-                        <button onclick="openItemModal('${it.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Edit</button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="min-w-[2.2rem] text-center px-2 py-1 rounded-full text-xs font-bold ${badgeCls}">${it.qty}</span>
+                        <button type="button" onclick="adjustQty('${it.id}', -1)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">-1</button>
+                        <button type="button" onclick="adjustQty('${it.id}', 1)" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">+1</button>
+                        <button type="button" onclick="openItemModal('${it.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">Edit</button>
                     </div>
                 </div>`;
             }).join('');
         }
 
-        function renderSales() {
-            const sel = document.getElementById('sale-item-select');
-            sel.innerHTML = '<option value="">Choose an item...</option>' + items.map(it => `<option value="${it.id}">${it.name} (Qty: ${it.qty} | LKR ${it.price})</option>`).join('');
-
-            const txList = document.getElementById('transactions-list');
-            if (transactions.length === 0) {
-                txList.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">No transactions recorded yet.</p>';
-                return;
-            }
-            txList.innerHTML = transactions.slice().reverse().slice(0, 50).map(tx => `
-                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <div>
-                        <p class="text-xs font-bold text-slate-800">${tx.description} <span class="text-slate-400 font-normal">×${tx.qty}</span></p>
-                        <p class="text-[10px] text-slate-500">${new Date(tx.date).toLocaleString()} • ${tx.type}</p>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs font-bold text-emerald-600">+${formatLKR(tx.revenue)}</p>
-                        <p class="text-[10px] text-slate-500">Profit: ${formatLKR(tx.revenue - tx.cost)}</p>
-                    </div>
-                </div>
-            `).join('');
+        function adjustQty(id, delta) {
+            const it = items.find(i => i.id === id);
+            if (!it) return;
+            it.qty = Math.max(0, it.qty + delta);
+            saveAll();
         }
 
-        function renderAll() {
-            renderDashboard();
-            renderStock();
-            renderSales();
-        }
-
-        // Item Modal Handlers
         function openItemModal(id = '') {
             const modal = document.getElementById('item-modal');
             const title = document.getElementById('item-modal-title');
+            const delBtn = document.getElementById('item-delete-btn');
             if (id) {
-                const it = items.find(x => x.id === id);
+                const it = items.find(i => i.id === id);
                 if (!it) return;
                 title.textContent = 'Edit Stock Item';
                 document.getElementById('item-id').value = it.id;
@@ -607,6 +792,7 @@
                 document.getElementById('item-cost').value = it.cost;
                 document.getElementById('item-price').value = it.price;
                 document.getElementById('item-low').value = it.lowThreshold;
+                delBtn.classList.remove('hidden');
             } else {
                 title.textContent = 'Add Stock Item';
                 document.getElementById('item-id').value = '';
@@ -616,6 +802,7 @@
                 document.getElementById('item-cost').value = 0;
                 document.getElementById('item-price').value = 0;
                 document.getElementById('item-low').value = 5;
+                delBtn.classList.add('hidden');
             }
             modal.classList.remove('hidden');
         }
@@ -627,99 +814,249 @@
         function handleItemSave(e) {
             e.preventDefault();
             const id = document.getElementById('item-id').value;
-            const obj = normalizeItem({
-                id: id || undefined,
+            const payload = normalizeItem({
+                id: id || ('item_' + Date.now()),
                 name: document.getElementById('item-name').value,
-                category: document.getElementById('item-category').value,
+                category: document.getElementById('item-category').value || 'Stationery',
                 qty: document.getElementById('item-qty').value,
                 cost: document.getElementById('item-cost').value,
                 price: document.getElementById('item-price').value,
                 lowThreshold: document.getElementById('item-low').value
             });
             if (id) {
-                const idx = items.findIndex(x => x.id === id);
-                if (idx >= 0) items[idx] = obj;
+                const idx = items.findIndex(i => i.id === id);
+                if (idx >= 0) items[idx] = payload;
             } else {
-                items.push(obj);
+                items.unshift(payload);
             }
             closeItemModal();
             saveAll();
-            showToast('Item saved & synced!');
+            showToast('Item saved!');
         }
 
-        function deleteItem(id) {
-            items = items.filter(x => x.id !== id);
+        function deleteCurrentItem() {
+            const id = document.getElementById('item-id').value;
+            if (!id) return;
+            items = items.filter(i => i.id !== id);
+            closeItemModal();
             saveAll();
-            showToast('Item removed.');
+            showToast('Item deleted');
         }
 
-        // Safe quick stock adjustment (avoids accidental delete)
-        function adjustItemQty(id, delta) {
-            const it = items.find(x => x.id === id);
-            if (!it) return;
-            it.qty = Math.max(0, toNumber(it.qty, 0) + delta);
+        // Print & Service Presets
+        function renderServiceOptions() {
+            const sel = document.getElementById('print-service');
+            if (!sel) return;
+            const prev = sel.value;
+            const allServices = [...DEFAULT_SERVICES, ...customServices.map(s => ({ ...s, group: 'Custom Services' }))];
+            const groups = {};
+            allServices.forEach(s => {
+                const g = s.group || 'Other';
+                if (!groups[g]) groups[g] = [];
+                groups[g].push(s);
+            });
+            sel.innerHTML = Object.keys(groups).map(g =>
+                `<optgroup label="${g}">` +
+                groups[g].map(s => `<option value="${s.name}" data-cost="${toNumber(s.cost)}" data-price="${toNumber(s.price)}">${s.name}</option>`).join('') +
+                `</optgroup>`
+            ).join('');
+            if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+                sel.value = prev;
+            }
+            applyPrintPreset();
+            renderCustomServicesList();
+        }
+
+        function renderCustomServicesList() {
+            const box = document.getElementById('custom-services-list');
+            if (!box) return;
+            if (!Array.isArray(customServices) || customServices.length === 0) {
+                box.innerHTML = '<p class="text-xs text-slate-400 text-center py-2">No custom services added yet.</p>';
+                return;
+            }
+            box.innerHTML = customServices.map((s, idx) => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="min-w-0 pr-2">
+                        <p class="text-xs font-bold text-slate-800 truncate">${s.name}</p>
+                        <p class="text-[10px] text-slate-500">Cost: ${toNumber(s.cost)} • Price: ${toNumber(s.price)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editCustomService(${idx})" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold hover:bg-indigo-100">Edit</button>
+                        <button type="button" onclick="deleteCustomService(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">Del</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editCustomService(idx) {
+            const s = customServices[idx];
+            if (!s) return;
+            document.getElementById('new-service-name').value = s.name;
+            document.getElementById('new-service-cost').value = toNumber(s.cost);
+            document.getElementById('new-service-price').value = toNumber(s.price);
+            openServiceModal();
+        }
+
+        function deleteCustomService(idx) {
+            customServices.splice(idx, 1);
             saveAll();
-            showToast(`${it.name}: ${it.qty}`);
+            showToast('Service deleted');
+        }
+
+        function applyPrintPreset() {
+            const sel = document.getElementById('print-service');
+            if (!sel || sel.selectedIndex < 0) return;
+            const opt = sel.options[sel.selectedIndex];
+            const costInput = document.getElementById('print-cost');
+            const priceInput = document.getElementById('print-price');
+            if (costInput && opt.dataset.cost !== undefined) costInput.value = opt.dataset.cost;
+            if (priceInput && opt.dataset.price !== undefined) priceInput.value = opt.dataset.price;
+        }
+
+        function openServiceModal() {
+            document.getElementById('service-modal').classList.remove('hidden');
+        }
+
+        function closeServiceModal() {
+            document.getElementById('service-modal').classList.add('hidden');
+        }
+
+        function handleServiceSave(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-service-name').value.trim();
+            const cost = toNumber(document.getElementById('new-service-cost').value, 0);
+            const price = toNumber(document.getElementById('new-service-price').value, 0);
+            if (!name) return;
+            const existingIdx = customServices.findIndex(s => s.name.toLowerCase() === name.toLowerCase());
+            if (existingIdx >= 0) {
+                customServices[existingIdx] = { name, cost, price };
+            } else {
+                customServices.push({ name, cost, price });
+            }
+            document.getElementById('new-service-name').value = '';
+            closeServiceModal();
+            saveAll();
+            const sel = document.getElementById('print-service');
+            if (sel) {
+                sel.value = name;
+                applyPrintPreset();
+            }
+            showToast('Service preset saved!');
         }
 
         function handlePrintSubmit(e) {
             e.preventDefault();
             const service = document.getElementById('print-service').value;
-            const customDesc = (document.getElementById('print-custom-desc')?.value || '').trim();
-            const description = customDesc ? `${service} - ${customDesc}` : service;
-            const qty = toNumber(document.getElementById('print-qty').value, 1);
-            const uCost = toNumber(document.getElementById('print-cost').value, 0);
-            const uPrice = toNumber(document.getElementById('print-price').value, 0);
-            transactions.push({
+            const note = document.getElementById('print-custom-desc').value.trim();
+            const qty = Math.max(1, toNumber(document.getElementById('print-qty').value, 1));
+            const unitCost = Math.max(0, toNumber(document.getElementById('print-cost').value, 0));
+            const unitPrice = Math.max(0, toNumber(document.getElementById('print-price').value, 0));
+            const desc = note ? `${service} - ${note}` : service;
+            transactions.unshift({
                 id: 'tx_' + Date.now(),
                 date: new Date().toISOString(),
-                type: service.includes('Type Setting') || service.includes('Letter') || service.includes('Cover') || service.includes('Typing') ? 'Type Setting' : 'Print/Copy',
-                description,
-                qty,
-                cost: qty * uCost,
-                revenue: qty * uPrice
+                type: 'Print/Copy',
+                description: desc,
+                qty: qty,
+                revenue: qty * unitPrice,
+                cost: qty * unitCost
             });
-            const customInput = document.getElementById('print-custom-desc');
-            if (customInput) customInput.value = '';
+            document.getElementById('print-custom-desc').value = '';
+            document.getElementById('print-qty').value = 1;
             saveAll();
-            showToast('Service job recorded!');
+            showToast('Print job recorded!');
+        }
+
+        // Sales
+        function renderSales() {
+            const sel = document.getElementById('sale-item-select');
+            if (sel) {
+                const prev = sel.value;
+                sel.innerHTML = '<option value="">Choose an item...</option>' +
+                    items.map(it => `<option value="${it.id}">${it.name} (${it.qty} in stock • LKR ${it.price})</option>`).join('');
+                if (prev) sel.value = prev;
+            }
+
+            const txList = document.getElementById('transactions-list');
+            if (!txList) return;
+            if (transactions.length === 0) {
+                txList.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">No transactions recorded yet.</p>';
+                return;
+            }
+            txList.innerHTML = transactions.slice(0, 50).map(tx => {
+                const rev = toNumber(tx.revenue);
+                const cost = toNumber(tx.cost);
+                const profit = rev - cost;
+                const d = new Date(tx.date || Date.now());
+                return `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="min-w-0 pr-2">
+                        <p class="text-xs font-bold text-slate-800 truncate">${tx.description} <span class="text-slate-400 font-normal">×${tx.qty}</span></p>
+                        <p class="text-[10px] text-slate-500">${d.toLocaleString()} • ${tx.type || 'Sale'}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-xs font-bold text-emerald-600">+${formatLKR(rev)}</p>
+                        <p class="text-[10px] text-slate-500">Profit: ${formatLKR(profit)}</p>
+                    </div>
+                </div>`;
+            }).join('');
         }
 
         function handleSaleSubmit(e) {
             e.preventDefault();
-            const itemId = document.getElementById('sale-item-select').value;
+            const id = document.getElementById('sale-item-select').value;
             const qty = Math.max(1, Math.round(toNumber(document.getElementById('sale-qty').value, 1)));
-            const it = items.find(x => x.id === itemId);
-            if (!it) return showToast('Select a valid item.');
+            const it = items.find(i => i.id === id);
+            if (!it) {
+                showToast('Please select an item.');
+                return;
+            }
             it.qty = Math.max(0, it.qty - qty);
-            transactions.push({
+            transactions.unshift({
                 id: 'tx_' + Date.now(),
                 date: new Date().toISOString(),
                 type: 'Sale',
                 description: it.name,
-                qty,
-                cost: qty * it.cost,
-                revenue: qty * it.price
+                qty: qty,
+                revenue: qty * it.price,
+                cost: qty * it.cost
             });
+            document.getElementById('sale-qty').value = 1;
             saveAll();
-            showToast('Sale recorded & stock updated!');
+            showToast('Sale completed!');
         }
 
-        // Excel & JSON Import/Export
+        // Excel & JSON Backup
         function handleExcelImport(e) {
-            const file = e.target.files[0];
+            const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (evt) => {
+            reader.onload = function (evt) {
                 try {
-                    const wb = XLSX.read(evt.target.result, { type: 'array' });
+                    const data = new Uint8Array(evt.target.result);
+                    const wb = XLSX.read(data, { type: 'array' });
                     const sheet = wb.Sheets[wb.SheetNames[0]];
                     const rows = XLSX.utils.sheet_to_json(sheet);
+                    if (!Array.isArray(rows) || rows.length === 0) {
+                        showToast('No rows found in Excel file.');
+                        return;
+                    }
                     const imported = rows.map(normalizeItem);
-                    items = imported;
+                    imported.forEach(imp => {
+                        const existing = items.find(i => i.name.toLowerCase() === imp.name.toLowerCase());
+                        if (existing) {
+                            existing.qty = imp.qty;
+                            existing.cost = imp.cost;
+                            existing.price = imp.price;
+                            existing.category = imp.category;
+                        } else {
+                            items.push(imp);
+                        }
+                    });
                     saveAll();
                     showToast(`Imported ${imported.length} items!`);
                 } catch (err) {
+                    console.warn('Excel import error:', err);
                     showToast('Excel import failed.');
                 }
             };
@@ -727,34 +1064,62 @@
         }
 
         function exportInventoryExcel() {
-            const ws = XLSX.utils.json_to_sheet(items);
+            const rows = items.map(it => ({
+                id: it.id,
+                name: it.name,
+                category: it.category,
+                qty: it.qty,
+                cost: it.cost,
+                price: it.price,
+                lowThreshold: it.lowThreshold
+            }));
+            const ws = XLSX.utils.json_to_sheet(rows);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Inventory');
             XLSX.writeFile(wb, 'maheshi_printers_inventory.xlsx');
         }
 
+        function exportTransactionsExcel() {
+            const ws = XLSX.utils.json_to_sheet(transactions);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Transactions');
+            XLSX.writeFile(wb, 'maheshi_printers_transactions.xlsx');
+        }
+
         function downloadJsonBackup() {
-            const blob = new Blob([JSON.stringify({ items, transactions, customCategories }, null, 2)], { type: 'application/json' });
+            const payload = {
+                items,
+                transactions,
+                customCategories,
+                customServices,
+                exportedAt: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'maheshi_printers_backup.json';
+            a.href = url;
+            a.download = `maheshi_printers_backup_${getLocalDateKey(new Date())}.json`;
             a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup downloaded!');
         }
 
         function handleJsonRestore(e) {
-            const file = e.target.files[0];
+            const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (evt) => {
+            reader.onload = function (evt) {
                 try {
                     const data = JSON.parse(evt.target.result);
                     if (Array.isArray(data.items)) items = data.items.map(normalizeItem);
                     if (Array.isArray(data.transactions)) transactions = data.transactions;
                     if (Array.isArray(data.customCategories)) customCategories = data.customCategories;
+                    if (Array.isArray(data.customServices)) customServices = data.customServices;
                     saveAll();
-                    showToast(`Restored ${items.length} items!`);
+                    showToast('Backup restored!');
                 } catch (err) {
-                    showToast('Invalid JSON backup.');
+                    console.warn('JSON restore error:', err);
+                    showToast('Invalid backup file.');
                 }
             };
             reader.readAsText(file);
@@ -764,62 +1129,41 @@
         function openSettingsModal() {
             document.getElementById('settings-modal').classList.remove('hidden');
         }
+
         function closeSettingsModal() {
             document.getElementById('settings-modal').classList.add('hidden');
         }
+
         function forceCloudSync() {
-            if (typeof window.saveDataToCloud === 'function') {
-                window.saveDataToCloud(items, transactions);
-                showToast('Syncing to Firebase...');
-            }
+            saveAll(true);
             closeSettingsModal();
+            showToast('Sync triggered!');
         }
 
-        // Cloud Status Badge
         function updateCloudBadge(status, text) {
-            const badge = document.getElementById('cloudStatusBadge');
-            if (!badge) return;
-            if (status === 'synced') {
-                badge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100 transition';
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${text}`;
-            } else if (status === 'syncing') {
-                badge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100 hover:bg-amber-100 transition';
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> ${text}`;
-            } else {
-                badge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-100 hover:bg-rose-100 transition';
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> ${text}`;
-            }
+            const b = document.getElementById('cloudStatusBadge');
+            if (!b) return;
+            const dotColor = status === 'synced' ? 'bg-emerald-500' : (status === 'syncing' ? 'bg-amber-500' : 'bg-rose-500');
+            b.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span> ${text}`;
         }
 
         function applyCloudSnapshot(data) {
             if (!data) return;
             if (Array.isArray(data.items) && data.items.length > 0) {
-                const cloudNormalized = data.items.map(normalizeItem);
-                const mergedMap = new Map();
-
-                // Start with existing local items so quantities are never wiped
-                items.forEach(localItem => {
-                    const key = (localItem.name || '').trim().toLowerCase() || localItem.id;
-                    mergedMap.set(key, { ...localItem });
-                });
-
-                // Merge cloud items, preserving the higher qty when duplicates/stale snapshots occur
-                cloudNormalized.forEach(cloudItem => {
-                    const key = (cloudItem.name || '').trim().toLowerCase() || cloudItem.id;
-                    const existing = mergedMap.get(key);
-                    if (!existing) {
-                        mergedMap.set(key, cloudItem);
+                const merged = new Map();
+                items.forEach(it => merged.set(it.name.toLowerCase(), it));
+                data.items.map(normalizeItem).forEach(cloudIt => {
+                    const key = cloudIt.name.toLowerCase();
+                    if (merged.has(key)) {
+                        const localIt = merged.get(key);
+                        localIt.qty = Math.max(localIt.qty, cloudIt.qty);
+                        localIt.cost = cloudIt.cost || localIt.cost;
+                        localIt.price = cloudIt.price || localIt.price;
                     } else {
-                        mergedMap.set(key, {
-                            ...existing,
-                            ...cloudItem,
-                            id: existing.id || cloudItem.id,
-                            qty: Math.max(toNumber(existing.qty, 0), toNumber(cloudItem.qty, 0))
-                        });
+                        merged.set(key, cloudIt);
                     }
                 });
-
-                items = Array.from(mergedMap.values());
+                items = Array.from(merged.values());
             }
             if (Array.isArray(data.transactions) && data.transactions.length > 0) {
                 transactions = data.transactions;
@@ -827,7 +1171,17 @@
             if (Array.isArray(data.customCategories) && data.customCategories.length > 0) {
                 customCategories = data.customCategories;
             }
+            if (Array.isArray(data.customServices) && data.customServices.length > 0) {
+                customServices = data.customServices;
+            }
             saveAll(false);
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderStock();
+            renderSales();
+            renderServiceOptions();
         }
 
         // Firebase Initialization (Valid 4-segment Firestore document path)
@@ -847,18 +1201,16 @@
                     firebase.initializeApp(firebaseConfig);
                 }
                 const db = firebase.firestore();
-                // Valid 4-segment Firestore document path: collection/doc/collection/doc
                 const dataCol = db.collection('default-app-id').doc('public').collection('data');
                 const docRef = dataCol.doc('state');
 
                 updateCloudBadge('syncing', 'Connecting...');
 
-                // Auto-detect and load existing data from any document in default-app-id/public/data
                 dataCol.get().then((querySnap) => {
                     if (!querySnap.empty) {
                         querySnap.forEach((doc) => {
                             const d = doc.data();
-                            if (d && (Array.isArray(d.items) && d.items.length > 0)) {
+                            if (d && Array.isArray(d.items) && d.items.length > 0) {
                                 applyCloudSnapshot(d);
                             }
                         });
@@ -882,6 +1234,7 @@
                             items: currentItems,
                             transactions: currentTx,
                             customCategories: customCategories,
+                            customServices: customServices,
                             updatedAt: new Date().toISOString()
                         }, { merge: true });
                         updateCloudBadge('synced', 'Cloud Synced');
